@@ -6,12 +6,18 @@
     <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.18"/>
     <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
   </radialGradient>
-  <style>.ring { transform-origin: 92px 58px; animation: ringPulse 2.8s ease-in-out infinite; } @keyframes ringPulse { 0%,100% { transform: scale(0.88); opacity: 0.7; } 50% { transform: scale(1.18); opacity: 0.2; } } .target { animation: tPulse 2.2s ease-in-out infinite; } @keyframes tPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }</style>
+  <linearGradient id="c-lo-sheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#5EEAD4" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
+  </linearGradient>
+  <style>.beam { animation: beam 5.5s ease-in-out infinite; } @keyframes beam { 0% { transform: translateX(-220px); } 60%,100% { transform: translateX(620px); } } .arrow { animation: arr 2.6s ease-in-out infinite; } @keyframes arr { 0%,100% { transform: translateX(0px); } 50% { transform: translateX(4px); } } .ring { transform-origin: 92px 58px; animation: ringPulse 2.8s ease-in-out infinite; } @keyframes ringPulse { 0%,100% { transform: scale(0.88); opacity: 0.7; } 50% { transform: scale(1.18); opacity: 0.2; } } .target { animation: tPulse 2.2s ease-in-out infinite; } @keyframes tPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }</style>
 </defs>
 <g clip-path="url(#c-lo-clip)">
   <rect x="0" y="0" width="548" height="240" fill="#11181B"/>
   <rect x="0" y="0" width="548" height="240" fill="url(#c-lo-glow)"/>
-  <rect x="0" y="0" width="548" height="3" fill="#5EEAD4" opacity="0.9"/>
+  <rect x="0" y="0" width="548" height="3" fill="#5EEAD4" opacity="0.35"/>
+  <rect class="beam" x="0" y="0" width="190" height="3.2" fill="url(#c-lo-sheen)"/>
 
   <text x="28" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#5EEAD4">03 · SPATIAL RESEARCH</text>
   <text x="464.0" y="34" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" font-weight="600" fill="#8AA0A3">2D / 3D Lab</text>
@@ -38,7 +44,7 @@
   <text x="28" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="550" fill="#BAC8C9">Indoor positioning simulation platform.</text>
   <text x="28" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#8AA0A3">Evaluates localization solvers under</text>
   <text x="28" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#8AA0A3">noise, multipath &amp; obstacles.</text>
-  <text x="520" y="208" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.6" font-weight="600" fill="#5EEAD4">OPEN →</text>
+  <text class="arrow" x="520" y="208" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.6" font-weight="600" fill="#5EEAD4">OPEN →</text>
   <rect x="28.0" y="192" width="74.8" height="24" rx="6" fill="#162024" stroke="#223036" stroke-width="1"/><text x="65.4" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#BAC8C9">Three.js</text><rect x="110.8" y="192" width="67.7" height="24" rx="6" fill="#162024" stroke="#223036" stroke-width="1"/><text x="144.6" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#BAC8C9">FastAPI</text><rect x="186.5" y="192" width="53.5" height="24" rx="6" fill="#162024" stroke="#223036" stroke-width="1"/><text x="213.2" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#BAC8C9">SciPy</text>
 </g>
 <rect x="1" y="1" width="546" height="238" rx="16" fill="none" stroke="#223036" stroke-width="1.2"/>

@@ -6,12 +6,18 @@
     <stop offset="0%" stop-color="#A5B4FC" stop-opacity="0.18"/>
     <stop offset="100%" stop-color="#A5B4FC" stop-opacity="0"/>
   </radialGradient>
-  <style>.dotpulse { animation: dp 2.2s ease-in-out infinite; } @keyframes dp { 0%,100% { r: 4.5; opacity: 1; } 50% { r: 6.2; opacity: 0.55; } }</style>
+  <linearGradient id="c-sa-sheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#A5B4FC" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#A5B4FC" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#A5B4FC" stop-opacity="0"/>
+  </linearGradient>
+  <style>.beam { animation: beam 5.5s ease-in-out infinite; } @keyframes beam { 0% { transform: translateX(-220px); } 60%,100% { transform: translateX(620px); } } .arrow { animation: arr 2.6s ease-in-out infinite; } @keyframes arr { 0%,100% { transform: translateX(0px); } 50% { transform: translateX(4px); } } .dotpulse { animation: dp 2.2s ease-in-out infinite; } @keyframes dp { 0%,100% { r: 4.5; opacity: 1; } 50% { r: 6.2; opacity: 0.55; } }</style>
 </defs>
 <g clip-path="url(#c-sa-clip)">
   <rect x="0" y="0" width="548" height="240" fill="#11181B"/>
   <rect x="0" y="0" width="548" height="240" fill="url(#c-sa-glow)"/>
-  <rect x="0" y="0" width="548" height="3" fill="#A5B4FC" opacity="0.9"/>
+  <rect x="0" y="0" width="548" height="3" fill="#A5B4FC" opacity="0.35"/>
+  <rect class="beam" x="0" y="0" width="190" height="3.2" fill="url(#c-sa-sheen)"/>
 
   <text x="28" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#A5B4FC">01 · ACTIVE LEARNING</text>
   <text x="464.0" y="34" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" font-weight="600" fill="#8AA0A3">34 ch · 68 quizzes</text>
@@ -35,7 +41,7 @@
   <text x="28" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="550" fill="#BAC8C9">Video lectures → active revision.</text>
   <text x="28" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#8AA0A3">Turns missed quiz checkpoints into</text>
   <text x="28" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#8AA0A3">cited, scheduled study tasks.</text>
-  <text x="520" y="208" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.6" font-weight="600" fill="#A5B4FC">OPEN →</text>
+  <text class="arrow" x="520" y="208" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.6" font-weight="600" fill="#A5B4FC">OPEN →</text>
   <rect x="28.0" y="192" width="67.7" height="24" rx="6" fill="#162024" stroke="#223036" stroke-width="1"/><text x="61.8" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#BAC8C9">Next.js</text><rect x="103.7" y="192" width="89.0" height="24" rx="6" fill="#162024" stroke="#223036" stroke-width="1"/><text x="148.2" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#BAC8C9">TypeScript</text><rect x="200.7" y="192" width="60.6" height="24" rx="6" fill="#162024" stroke="#223036" stroke-width="1"/><text x="231.0" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#BAC8C9">Prisma</text>
 </g>
 <rect x="1" y="1" width="546" height="238" rx="16" fill="none" stroke="#223036" stroke-width="1.2"/>

@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="548" height="120" viewBox="0 0 548 120" role="img" aria-label="Digital Portfolio — 3D portfolio with Groq assistant &amp; chess engine">
+<defs>
+  <style>
+    .spine { animation: sp 3.8s ease-in-out infinite; animation-delay: 3.25s; }
+    .go { animation: go 2.8s ease-in-out infinite; animation-delay: 3.25s; }
+    @keyframes sp { 0%,100% { opacity: 0.95; } 50% { opacity: 0.42; } }
+    @keyframes go { 0%,100% { transform: translateX(0px); } 50% { transform: translateX(3px); } }
+  </style>
+</defs>
 <rect x="1" y="1" width="546" height="118" rx="14" fill="#11181B" stroke="#223036" stroke-width="1.2"/>
-<rect x="1" y="22" width="3" height="76" rx="1.5" fill="#5EEAD4" opacity="0.88"/>
+<rect class="spine" x="1" y="22" width="3.5" height="76" rx="1.75" fill="#5EEAD4"/>
 <g transform="translate(18, 12)">
   <rect x="6" y="6" width="36" height="36" rx="10" fill="#173736"/>
   <polygon points="24,15 33,20 24,25 15,20" fill="none" stroke="#5EEAD4" stroke-width="1.35"/><polygon points="15,20 24,25 24,33 15,28" fill="none" stroke="#5EEAD4" stroke-width="1.35"/><polygon points="24,25 33,20 33,28 24,33" fill="#5EEAD4" fill-opacity="0.25" stroke="#5EEAD4" stroke-width="1.35"/>
@@ -10,5 +18,5 @@
 <text x="74" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="720" letter-spacing="-0.4" fill="#EEF3F2">Digital Portfolio</text>
 <text x="74" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.6" fill="#8AA0A3">3D portfolio with Groq assistant &amp; chess engine</text>
 <text x="74" y="99" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#586D71">React · Three.js · GSAP · Groq</text>
-<text x="520" y="99" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="650" fill="#5EEAD4">REPO →</text>
+<text class="go" x="520" y="99" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="650" fill="#5EEAD4">REPO →</text>
 </svg>

@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="266" height="34" viewBox="0 0 266 34" role="img" aria-label="Live demo">
-<rect x="1" y="1" width="264" height="32" rx="9" fill="#F2EDE4" stroke="#C2410C" stroke-opacity="0.52" stroke-width="1"/>
-<circle cx="88" cy="17" r="3" fill="#C2410C"/>
+<defs>
+  <clipPath id="al-studymate"><rect x="1" y="1" width="264" height="32" rx="9"/></clipPath>
+  <linearGradient id="as-studymate" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#C2410C" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#C2410C" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#C2410C" stop-opacity="0"/>
+  </linearGradient>
+  <style>
+    .ld { animation: ld 2.4s ease-in-out infinite; animation-delay: 1.50s; }
+    .ls { animation: ls 6.4s ease-in-out infinite; animation-delay: 1.50s; }
+    @keyframes ld { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes ls { 0% { transform: translateX(-120px); } 42%,100% { transform: translateX(300px); } }
+  </style>
+</defs>
+<g clip-path="url(#al-studymate)">
+  <rect x="1" y="1" width="264" height="32" rx="9" fill="#F2EDE4"/>
+  <rect class="ls" x="0" y="0" width="110" height="34" fill="url(#as-studymate)"/>
+</g>
+<rect x="1" y="1" width="264" height="32" rx="9" fill="none" stroke="#C2410C" stroke-opacity="0.52" stroke-width="1"/>
+<circle class="ld" cx="88" cy="17" r="3" fill="#C2410C"/>
 <text x="100" y="20.8" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.4" font-weight="700" letter-spacing="1.0" fill="#C2410C">LIVE DEMO ↗</text>
 </svg>

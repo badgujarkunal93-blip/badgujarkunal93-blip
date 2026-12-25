@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="548" height="120" viewBox="0 0 548 120" role="img" aria-label="GlucoSaathi — Indian meal understanding &amp; explainable T1D support">
+<defs>
+  <style>
+    .spine { animation: sp 3.8s ease-in-out infinite; animation-delay: 1.30s; }
+    .go { animation: go 2.8s ease-in-out infinite; animation-delay: 1.30s; }
+    @keyframes sp { 0%,100% { opacity: 0.95; } 50% { opacity: 0.42; } }
+    @keyframes go { 0%,100% { transform: translateX(0px); } 50% { transform: translateX(3px); } }
+  </style>
+</defs>
 <rect x="1" y="1" width="546" height="118" rx="14" fill="#11181B" stroke="#223036" stroke-width="1.2"/>
-<rect x="1" y="22" width="3" height="76" rx="1.5" fill="#EE8A62" opacity="0.88"/>
+<rect class="spine" x="1" y="22" width="3.5" height="76" rx="1.75" fill="#EE8A62"/>
 <g transform="translate(18, 12)">
   <rect x="6" y="6" width="36" height="36" rx="10" fill="#341F17"/>
   <path d="M16 24 h16 a8 8 0 0 1 -16 0 z" fill="none" stroke="#EE8A62" stroke-width="1.5"/><path d="M20 19 q1 -3 2 0 M26 19 q1 -3 2 0" fill="none" stroke="#EE8A62" stroke-width="1.3" stroke-linecap="round"/>
@@ -10,5 +18,5 @@
 <text x="74" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="720" letter-spacing="-0.4" fill="#EEF3F2">GlucoSaathi</text>
 <text x="74" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.6" fill="#8AA0A3">Indian meal understanding &amp; explainable T1D support</text>
 <text x="74" y="99" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#586D71">React · FastAPI · IFCT 2017</text>
-<text x="520" y="99" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="650" fill="#EE8A62">REPO →</text>
+<text class="go" x="520" y="99" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="650" fill="#EE8A62">REPO →</text>
 </svg>

@@ -493,10 +493,29 @@ def build_nav_pills(theme_name: str) -> dict[str, str]:
         ("nav-email", "EMAIL", t["mint"]),
     ]
     out: dict[str, str] = {}
-    for key, label, col in specs:
+    for idx, (key, label, col) in enumerate(specs):
+        delay = idx * 0.45
         out[key] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="130" height="34" viewBox="0 0 130 34" role="img" aria-label="{label}">
-<rect x="1" y="1" width="128" height="32" rx="16" fill="{t['surface']}" stroke="{t['border_hi']}" stroke-width="1"/>
-<circle cx="20" cy="17" r="3" fill="{col}"/>
+<defs>
+  <clipPath id="{key}-c"><rect x="1" y="1" width="128" height="32" rx="16"/></clipPath>
+  <linearGradient id="{key}-s" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="{col}" stop-opacity="0"/>
+    <stop offset="50%" stop-color="{col}" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+  </linearGradient>
+  <style>
+    .dot {{ animation: dp 2.8s ease-in-out infinite; animation-delay: {delay:.2f}s; }}
+    .sheen {{ animation: sh 6.5s ease-in-out infinite; animation-delay: {delay:.2f}s; }}
+    @keyframes dp {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    @keyframes sh {{ 0% {{ transform: translateX(-140px); }} 45%,100% {{ transform: translateX(160px); }} }}
+  </style>
+</defs>
+<g clip-path="url(#{key}-c)">
+  <rect x="1" y="1" width="128" height="32" rx="16" fill="{t['surface']}"/>
+  <rect class="sheen" x="0" y="0" width="90" height="34" fill="url(#{key}-s)"/>
+</g>
+<rect x="1" y="1" width="128" height="32" rx="16" fill="none" stroke="{t['border_hi']}" stroke-width="1"/>
+<circle class="dot" cx="20" cy="17" r="3" fill="{col}"/>
 <text x="31" y="20.8" font-family="{FONT_MONO}" font-size="10.2" font-weight="650" letter-spacing="0.8" fill="{t['ink_soft']}">{esc(label)}</text>
 <text x="115" y="20.8" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_dim']}">↗</text>
 </svg>'''
@@ -528,101 +547,170 @@ def build_section_headers(theme_name: str) -> dict[str, str]:
 
 
 # ---------------------------------------------------------------------------
-# 4. TERMINAL NEOFETCH + ENGINEERING TRACKS (1120 x 288)
+# 4. MODERN DEVELOPER ID PASS + "WHAT I BUILD" (1120 x 326)
 # ---------------------------------------------------------------------------
 def build_terminal_svg(profile: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
-    rows = [
-        ("edu", "B.Tech CSE (AI & ML), MIT AOE Pune"),
-        ("intern", "Vicharanashala Lab, IIT Ropar"),
-        ("base", "Pune, Maharashtra, India"),
-        ("stack", "TypeScript · Python · C++ · Godot 4"),
-        ("builds", "Saras AI · Optima AI · Locentra"),
-        ("ethos", "Practical, fast, explainable"),
-    ]
-    kv_svg = []
-    ry = 96
-    for k, v in rows:
-        kv_svg.append(
-            f'<text x="196" y="{ry}" font-family="{FONT_MONO}" font-size="12">'
-            f'<tspan fill="{t["mint"]}" font-weight="600">{esc(f"{k:<8}")}</tspan>'
-            f'<tspan fill="{t["ink_dim"]}">: </tspan>'
-            f'<tspan fill="{t["ink_soft"]}">{esc(v)}</tspan>'
-            f'</text>'
-        )
-        ry += 23
+    is_dark = theme_name == "dark"
 
-    swatches = [t["coral"], t["amber"], t["mint"], t["indigo"], t["ink_soft"]]
-    sw_svg = [f'<circle cx="{52 + i * 20}" cy="236" r="5.5" fill="{c}"/>' for i, c in enumerate(swatches)]
-
-    tracks = [
-        ("01", "Applied AI & LLM Systems", "RAG · Groq · Gemini · FastAPI · Eval", t["mint"], t["mint_soft"],
-         '<circle cx="685" cy="81" r="3" fill="{c}"/>'
-         '<circle cx="677" cy="92" r="2.2" fill="{c}" opacity="0.7"/>'
-         '<circle cx="693" cy="92" r="2.2" fill="{c}" opacity="0.7"/>'
-         '<path d="M685 84 L677 90 M685 84 L693 90 M679 92 H691" stroke="{c}" stroke-width="1.2"/>'),
-        ("02", "Full-Stack Web Engineering", "Next.js · React 19 · TS · Prisma · SQL", t["coral"], t["coral_soft"],
-         '<rect x="676" y="153" width="18" height="14" rx="2.5" fill="none" stroke="{c}" stroke-width="1.5"/>'
-         '<path d="M681 171 h8 M685 167 v4" stroke="{c}" stroke-width="1.5" stroke-linecap="round"/>'),
-        ("03", "3D, Simulation & Games", "Three.js · WebGL · Godot 4 · NumPy", t["indigo"], t["indigo_soft"],
-         '<polygon points="685,221 694,226 685,231 676,226" fill="none" stroke="{c}" stroke-width="1.35"/>'
-         '<polygon points="676,226 685,231 685,241 676,236" fill="none" stroke="{c}" stroke-width="1.35"/>'
-         '<polygon points="685,231 694,226 694,236 685,241" fill="{c}" fill-opacity="0.22" stroke="{c}" stroke-width="1.35"/>'),
+    # 2x2 plain-English info tiles (zero CLI jargon, instant 1-second scan)
+    info_tiles = [
+        (28, 158, "EDUCATION", "MIT AOE, Pune", "B.Tech CSE (AI & ML) · '29", t["mint"], t["mint_soft"],
+         '<path d="M12 7 L21 11.5 L12 16 L3 11.5 Z" fill="none" stroke="{c}" stroke-width="1.5" stroke-linejoin="round"/>'
+         '<path d="M6.5 13.4 v3.4 c0 1.4 2.5 2.4 5.5 2.4 s5.5 -1 5.5 -2.4 v-3.4" fill="none" stroke="{c}" stroke-width="1.4" stroke-linecap="round"/>'),
+        (312, 158, "INTERNSHIP", "IIT Ropar", "Vicharanashala Lab · AI & OSS", t["indigo"], t["indigo_soft"],
+         '<rect x="4.5" y="8.5" width="15" height="10.5" rx="2" fill="none" stroke="{c}" stroke-width="1.5"/>'
+         '<path d="M9 8.5 v-1.8 a1.2 1.2 0 0 1 1.2 -1.2 h3.6 a1.2 1.2 0 0 1 1.2 1.2 v1.8 M4.5 13 h15" fill="none" stroke="{c}" stroke-width="1.3"/>'),
+        (28, 224, "BASED IN", "Pune, India", "Maharashtra · IST (UTC+5:30)", t["coral"], t["coral_soft"],
+         '<path d="M12 20 s-5.5 -4.8 -5.5 -9.1 a5.5 5.5 0 0 1 11 0 c0 4.3 -5.5 9.1 -5.5 9.1 z" fill="none" stroke="{c}" stroke-width="1.5" stroke-linejoin="round"/>'
+         '<circle cx="12" cy="10.8" r="2" fill="{c}"/>'),
+        (312, 224, "HIGHLIGHTS", "Saras · Optima", "Locentra · StudyMate (Live)", t["amber"], t["amber_soft"],
+         '<polygon points="13,4.5 6.5,13 11.5,13 10.5,19.5 17.5,10.8 12.4,10.8" fill="none" stroke="{c}" stroke-width="1.5" stroke-linejoin="round"/>'),
     ]
-    tracks_svg = []
-    ty = 58
-    for num, title, stack, col, soft, icon in tracks:
-        tracks_svg.append(
+    tiles_svg = []
+    for tx, ty, lbl, val, sub, accent, soft, icon in info_tiles:
+        tiles_svg.append(
             f'<g>'
-            f'<rect x="656" y="{ty}" width="444" height="64" rx="11" fill="{t["surface_2"]}" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<rect x="656" y="{ty+14}" width="3" height="36" rx="1.5" fill="{col}"/>'
-            f'<rect x="669" y="{ty+16}" width="32" height="32" rx="8" fill="{soft}"/>'
-            f'{icon.format(c=col)}'
-            f'<text x="714" y="{ty+28}" font-family="{FONT_SANS}" font-size="14" font-weight="650" fill="{t["ink"]}">{esc(title)}</text>'
-            f'<text x="714" y="{ty+47}" font-family="{FONT_MONO}" font-size="10.8" fill="{t["ink_muted"]}">{esc(stack)}</text>'
-            f'<text x="1084" y="{ty+29}" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{col}" opacity="0.88">{num}</text>'
+            f'<rect x="{tx}" y="{ty}" width="268" height="56" rx="11" fill="{t["surface_2"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="{tx+12}" y="{ty+12}" width="32" height="32" rx="9" fill="{soft}"/>'
+            f'<g transform="translate({tx+16}, {ty+16})">{icon.format(c=accent)}</g>'
+            f'<text x="{tx+54}" y="{ty+20}" font-family="{FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="1.2" fill="{accent}">{esc(lbl)}</text>'
+            f'<text x="{tx+54}" y="{ty+35.5}" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">{esc(val)}</text>'
+            f'<text x="{tx+54}" y="{ty+49}" font-family="{FONT_SANS}" font-size="10.5" fill="{t["ink_muted"]}">{esc(sub)}</text>'
             f'</g>'
         )
-        ty += 72
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="288" viewBox="0 0 1120 288" role="img" aria-labelledby="term-title">
-<title id="term-title">Developer profile terminal and engineering focus tracks</title>
+    # Crisp decorative barcode bars along bottom pass strip
+    widths = [2, 1, 3, 1, 1, 2, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 1, 2, 2, 1, 3, 1, 1, 2, 2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1]
+    bx = 28
+    barcode_svg = []
+    for i, bw in enumerate(widths):
+        if i % 2 == 0:
+            barcode_svg.append(f'<rect x="{bx}" y="294" width="{bw * 1.4:.1f}" height="15" rx="0.5" fill="{t["ink_dim"]}" opacity="0.72"/>')
+        bx += bw * 1.4 + 2.3
+
+    tracks = [
+        ("01", "AI & Smart Apps", "Study tools, chatbots & LLM pipelines", "RAG · Groq · Gemini · FastAPI", t["mint"], t["mint_soft"], "t0",
+         '<circle cx="677" cy="96" r="3" fill="{c}"/>'
+         '<circle cx="669" cy="108" r="2.3" fill="{c}" opacity="0.75"/>'
+         '<circle cx="685" cy="108" r="2.3" fill="{c}" opacity="0.75"/>'
+         '<path d="M677 99 L669 106 M677 99 L685 106 M671.5 108 H682.5" stroke="{c}" stroke-width="1.2"/>'),
+        ("02", "Web Products", "Full-stack apps shipped live to users", "Next.js · React 19 · TypeScript · SQL", t["coral"], t["coral_soft"], "t1",
+         '<rect x="668" y="179" width="18" height="14" rx="2.5" fill="none" stroke="{c}" stroke-width="1.5"/>'
+         '<path d="M673 197 h8 M677 193 v4" stroke="{c}" stroke-width="1.5" stroke-linecap="round"/>'),
+        ("03", "3D & Game Dev", "Simulations & interactive browser 3D", "Three.js · WebGL · Godot 4 · NumPy", t["indigo"], t["indigo_soft"], "t2",
+         '<polygon points="677,264 686,269 677,274 668,269" fill="none" stroke="{c}" stroke-width="1.35"/>'
+         '<polygon points="668,269 677,274 677,284 668,279" fill="none" stroke="{c}" stroke-width="1.35"/>'
+         '<polygon points="677,274 686,269 686,279 677,284" fill="{c}" fill-opacity="0.22" stroke="{c}" stroke-width="1.35"/>'),
+    ]
+    tracks_svg = []
+    ty = 64
+    for num, title, desc, stack, col, soft, cls, icon in tracks:
+        tracks_svg.append(
+            f'<g class="track {cls}">'
+            f'<rect x="646" y="{ty}" width="454" height="76" rx="12" fill="{t["surface_2"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="646" y="{ty+16}" width="3.5" height="44" rx="1.75" fill="{col}"/>'
+            f'<rect x="660" y="{ty+21}" width="34" height="34" rx="9" fill="{soft}"/>'
+            f'{icon.format(c=col)}'
+            f'<text x="706" y="{ty+26}" font-family="{FONT_SANS}" font-size="14.5" font-weight="720" fill="{t["ink"]}">{esc(title)}</text>'
+            f'<text x="706" y="{ty+44.5}" font-family="{FONT_SANS}" font-size="11.6" fill="{t["ink_soft"]}">{esc(desc)}</text>'
+            f'<text x="706" y="{ty+62.5}" font-family="{FONT_MONO}" font-size="9.8" fill="{t["ink_dim"]}">{esc(stack)}</text>'
+            f'<text x="1084" y="{ty+27}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" fill="{col}" opacity="0.9">{num}</text>'
+            f'<circle class="tdot {cls}-d" cx="1080" cy="{ty+57}" r="3" fill="{col}"/>'
+            f'</g>'
+        )
+        ty += 86
+
+    av_g1 = "#133B3A" if is_dark else "#D9F0EC"
+    av_g2 = "#23254D" if is_dark else "#E3E5FC"
+    sheen_op = "0.14" if is_dark else "0.42"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="326" viewBox="0 0 1120 326" role="img" aria-labelledby="id-title id-desc">
+<title id="id-title">Kunal Badgujar — Developer ID Card and Focus Areas</title>
+<desc id="id-desc">Modern developer studio pass showing education at MIT AOE Pune, internship at IIT Ropar, location in Pune, featured projects, and three focus areas.</desc>
 <defs>
+  <clipPath id="pass-clip"><rect x="1" y="1" width="606" height="324" rx="18"/></clipPath>
+  <clipPath id="av-clip"><rect x="28" y="68" width="74" height="74" rx="16"/></clipPath>
+  <linearGradient id="pass-top" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="{t['mint']}"/>
+    <stop offset="50%" stop-color="{t['indigo']}"/>
+    <stop offset="100%" stop-color="{t['coral']}"/>
+  </linearGradient>
+  <linearGradient id="av-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="{av_g1}"/>
+    <stop offset="100%" stop-color="{av_g2}"/>
+  </linearGradient>
+  <linearGradient id="holo" x1="0" y1="0" x2="1" y2="0.4">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset="45%" stop-color="{t['mint']}" stop-opacity="{sheen_op}"/>
+    <stop offset="55%" stop-color="{t['indigo']}" stop-opacity="{sheen_op}"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
   <style>
-    .blink {{ animation: blink 1.15s steps(1) infinite; }}
-    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    .pulse {{ animation: pulse 2.4s ease-in-out infinite; }}
+    .holo-sweep {{ animation: sweep 7.5s ease-in-out infinite; }}
+    .av-sheen {{ animation: avs 5s ease-in-out infinite; }}
+    .tdot {{ animation: pulse 3s ease-in-out infinite; }}
+    .t1-d {{ animation-delay: 1s; }}
+    .t2-d {{ animation-delay: 2s; }}
+    @keyframes pulse {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    @keyframes sweep {{ 0% {{ transform: translateX(-320px) skewX(-18deg); }} 42%,100% {{ transform: translateX(740px) skewX(-18deg); }} }}
+    @keyframes avs {{ 0% {{ transform: translateX(-90px) skewX(-20deg); }} 48%,100% {{ transform: translateX(120px) skewX(-20deg); }} }}
   </style>
 </defs>
 
-<rect x="1" y="1" width="616" height="286" rx="16" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
-<path d="M1 17 a16 16 0 0 1 16 -16 h584 a16 16 0 0 1 16 16 v22 h-616 z" fill="{t['surface_2']}"/>
-<line x1="1" y1="39" x2="617" y2="39" stroke="{t['border']}" stroke-width="1"/>
-<circle cx="23" cy="20" r="5" fill="{t['coral']}" opacity="0.88"/>
-<circle cx="40" cy="20" r="5" fill="{t['amber']}" opacity="0.88"/>
-<circle cx="57" cy="20" r="5" fill="{t['mint']}" opacity="0.88"/>
-<text x="309" y="24" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{t['ink_muted']}">kunal@pune — zsh · neofetch</text>
-<text x="594" y="24" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['ink_dim']}">UTF-8</text>
+<!-- LEFT CARD: Modern Developer ID Pass -->
+<g clip-path="url(#pass-clip)">
+  <rect x="0" y="0" width="608" height="326" fill="{t['surface']}"/>
+  <rect x="0" y="0" width="608" height="3" fill="url(#pass-top)"/>
 
-<rect x="28" y="60" width="136" height="154" rx="12" fill="{t['surface_2']}" stroke="{t['border']}" stroke-width="1"/>
-<path d="M40 72 h10 M40 72 v10 M152 72 h-10 M152 72 v10 M40 202 h10 M40 202 v-10 M152 202 h-10 M152 202 v-10" fill="none" stroke="{t['ink_dim']}" stroke-width="1.2"/>
-<polygon points="96,86 132,106 132,146 96,166 60,146 60,106" fill="{t['mint']}" fill-opacity="0.06" stroke="{t['mint']}" stroke-width="1.2" opacity="0.7"/>
-<polygon points="96,95 124,111 124,141 96,157 68,141 68,111" fill="none" stroke="{t['coral']}" stroke-width="1" stroke-dasharray="3 3" opacity="0.75"/>
-<text x="96" y="137" text-anchor="middle" font-family="{FONT_SANS}" font-size="30" font-weight="800" letter-spacing="-1.5" fill="{t['ink']}">KB</text>
-<text x="96" y="191" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.4" fill="{t['ink_dim']}">DEV · 2026</text>
-{''.join(sw_svg)}
+  <!-- Lanyard cutout slot -->
+  <rect x="278" y="13" width="52" height="9" rx="4.5" fill="{t['bg']}" stroke="{t['border_hi']}" stroke-width="1"/>
 
-<text x="196" y="70" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{t['coral']}">kunal<tspan fill="{t['ink_dim']}">@</tspan><tspan fill="{t['mint']}">badgujar</tspan></text>
-<line x1="196" y1="78" x2="578" y2="78" stroke="{t['border_hi']}" stroke-width="1"/>
-{''.join(kv_svg)}
+  <!-- Top pass header -->
+  <text x="28" y="42" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.6" fill="{t['ink_muted']}">DEVELOPER ID  ·  <tspan fill="{t['ink_dim']}">2025–2029</tspan></text>
+  <rect x="444" y="25" width="136" height="24" rx="12" fill="{t['mint_soft']}" stroke="{t['mint']}" stroke-opacity="0.5" stroke-width="1"/>
+  <circle cx="458" cy="37" r="3.2" fill="{t['mint']}" class="pulse"/>
+  <text x="468" y="40.5" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.8" fill="{t['mint']}">OPEN TO COLLAB</text>
+  <line x1="28" y1="56" x2="580" y2="56" stroke="{t['border']}" stroke-width="1"/>
 
-<line x1="196" y1="234" x2="578" y2="234" stroke="{t['border']}" stroke-width="1"/>
-<text x="196" y="257" font-family="{FONT_MONO}" font-size="11.5" fill="{t['ink_muted']}"><tspan fill="{t['mint']}">➜</tspan> ~ <tspan fill="{t['ink']}">./status</tspan>  <tspan fill="{t['ink_dim']}">—</tspan>  <tspan fill="{t['ink_soft']}">open to collaborate</tspan></text>
-<rect x="456" y="246" width="7" height="13" rx="1" fill="{t['mint']}" class="blink"/>
+  <!-- Holographic Avatar Emblem -->
+  <g clip-path="url(#av-clip)">
+    <rect x="28" y="68" width="74" height="74" rx="16" fill="url(#av-bg)"/>
+    <rect class="av-sheen" x="28" y="60" width="38" height="92" fill="url(#holo)"/>
+  </g>
+  <rect x="28" y="68" width="74" height="74" rx="16" fill="none" stroke="{t['mint']}" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="65" y="114" text-anchor="middle" font-family="{FONT_SANS}" font-size="27" font-weight="800" letter-spacing="-1.2" fill="{t['ink']}">KB</text>
+  <circle cx="96" cy="136" r="7" fill="{t['surface']}"/>
+  <circle cx="96" cy="136" r="4.5" fill="{t['mint']}" class="pulse"/>
 
-<rect x="637" y="1" width="482" height="286" rx="16" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
-<text x="656" y="34" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.4" fill="{t['ink_muted']}">ENGINEERING TRACKS</text>
-<text x="1100" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_dim']}">03 / CORE</text>
-<line x1="656" y1="45" x2="1100" y2="45" stroke="{t['border']}" stroke-width="1"/>
+  <!-- Identity Title Block -->
+  <text x="120" y="94" font-family="{FONT_SANS}" font-size="24" font-weight="760" letter-spacing="-0.6" fill="{t['ink']}">{esc(profile['name'])}</text>
+  <text x="120" y="116" font-family="{FONT_SANS}" font-size="13.2" font-weight="500" fill="{t['ink_soft']}">CS &amp; AI/ML Student · Full-Stack App Builder</text>
+  <rect x="120" y="126" width="138" height="20" rx="6" fill="{t['surface_2']}" stroke="{t['border']}" stroke-width="0.9"/>
+  <text x="129" y="139.5" font-family="{FONT_MONO}" font-size="9.8" fill="{t['ink_muted']}">@{esc(profile['username'])}</text>
+
+  <!-- 2x2 Plain-English Info Cards -->
+  {''.join(tiles_svg)}
+
+  <!-- Tear-line + Barcode footer -->
+  <line x1="28" y1="286" x2="580" y2="286" stroke="{t['border']}" stroke-width="1" stroke-dasharray="4 4"/>
+  {''.join(barcode_svg)}
+  <text x="412" y="305" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" letter-spacing="0.9" fill="{t['ink_dim']}">PASS ID · KB-04-2029</text>
+  <rect x="430" y="293" width="150" height="19" rx="9.5" fill="{t['surface_2']}" stroke="{t['border']}" stroke-width="0.9"/>
+  <circle cx="443" cy="302.5" r="2.6" fill="{t['mint']}"/>
+  <text x="453" y="305.8" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="0.8" fill="{t['ink_soft']}">PUNE · INDIA · 2026</text>
+
+  <!-- Holographic badge sheen sweep -->
+  <rect class="holo-sweep" x="0" y="0" width="180" height="326" fill="url(#holo)"/>
+</g>
+<rect x="1" y="1" width="606" height="324" rx="18" fill="none" stroke="{t['border_hi']}" stroke-width="1.2"/>
+
+<!-- RIGHT CARD: What I Build (3 Friendly Focus Areas) -->
+<rect x="627" y="1" width="492" height="324" rx="18" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
+<text x="646" y="38" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" letter-spacing="1.5" fill="{t['ink_muted']}">WHAT I BUILD</text>
+<text x="1100" y="38" text-anchor="end" font-family="{FONT_MONO}" font-size="10" letter-spacing="0.8" fill="{t['ink_dim']}">3 FOCUS AREAS</text>
+<line x1="646" y1="50" x2="1100" y2="50" stroke="{t['border']}" stroke-width="1"/>
 {''.join(tracks_svg)}
 </svg>'''
 
@@ -651,12 +739,18 @@ def card_shell(t: dict, eyebrow: str, badge: str, title: str, sub: str, detail: 
     <stop offset="0%" stop-color="{accent}" stop-opacity="0.18"/>
     <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
   </radialGradient>
-  <style>{css}</style>
+  <linearGradient id="{cid}-sheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
+    <stop offset="50%" stop-color="{accent}" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+  </linearGradient>
+  <style>.beam {{ animation: beam 5.5s ease-in-out infinite; }} @keyframes beam {{ 0% {{ transform: translateX(-220px); }} 60%,100% {{ transform: translateX(620px); }} }} .arrow {{ animation: arr 2.6s ease-in-out infinite; }} @keyframes arr {{ 0%,100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(4px); }} }} {css}</style>
 </defs>
 <g clip-path="url(#{cid}-clip)">
   <rect x="0" y="0" width="548" height="240" fill="{t['surface']}"/>
   <rect x="0" y="0" width="548" height="240" fill="url(#{cid}-glow)"/>
-  <rect x="0" y="0" width="548" height="3" fill="{accent}" opacity="0.9"/>
+  <rect x="0" y="0" width="548" height="3" fill="{accent}" opacity="0.35"/>
+  <rect class="beam" x="0" y="0" width="190" height="3.2" fill="url(#{cid}-sheen)"/>
 
   <text x="28" y="34" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{accent}">{esc(eyebrow)}</text>
   <text x="{520 - bw - 10:.1f}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{t['ink_muted']}">{esc(metric)}</text>
@@ -669,7 +763,7 @@ def card_shell(t: dict, eyebrow: str, badge: str, title: str, sub: str, detail: 
   <text x="28" y="118" font-family="{FONT_SANS}" font-size="14" font-weight="550" fill="{t['ink_soft']}">{esc(sub)}</text>
   <text x="28" y="142" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_muted']}">{esc(lines[0].strip())}</text>
   <text x="28" y="160" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_muted']}">{esc(lines[1].strip() if len(lines) > 1 else '')}</text>
-  <text x="520" y="208" text-anchor="end" font-family="{FONT_MONO}" font-size="10.6" font-weight="600" fill="{accent}">OPEN →</text>
+  <text class="arrow" x="520" y="208" text-anchor="end" font-family="{FONT_MONO}" font-size="10.6" font-weight="600" fill="{accent}">OPEN →</text>
   {''.join(chip_svg)}
 </g>
 <rect x="1" y="1" width="546" height="238" rx="16" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
@@ -777,10 +871,29 @@ def build_card_actions(theme_name: str) -> dict[str, str]:
         "locentra": t["mint"],
         "studymate": t["coral"],
     }
-    for name, accent in colors.items():
+    for idx, (name, accent) in enumerate(colors.items()):
+        d = idx * 0.5
         out[f"act-{name}-live"] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="266" height="34" viewBox="0 0 266 34" role="img" aria-label="Live demo">
-<rect x="1" y="1" width="264" height="32" rx="9" fill="{t['surface_2']}" stroke="{accent}" stroke-opacity="0.52" stroke-width="1"/>
-<circle cx="88" cy="17" r="3" fill="{accent}"/>
+<defs>
+  <clipPath id="al-{name}"><rect x="1" y="1" width="264" height="32" rx="9"/></clipPath>
+  <linearGradient id="as-{name}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
+    <stop offset="50%" stop-color="{accent}" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+  </linearGradient>
+  <style>
+    .ld {{ animation: ld 2.4s ease-in-out infinite; animation-delay: {d:.2f}s; }}
+    .ls {{ animation: ls 6.4s ease-in-out infinite; animation-delay: {d:.2f}s; }}
+    @keyframes ld {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    @keyframes ls {{ 0% {{ transform: translateX(-120px); }} 42%,100% {{ transform: translateX(300px); }} }}
+  </style>
+</defs>
+<g clip-path="url(#al-{name})">
+  <rect x="1" y="1" width="264" height="32" rx="9" fill="{t['surface_2']}"/>
+  <rect class="ls" x="0" y="0" width="110" height="34" fill="url(#as-{name})"/>
+</g>
+<rect x="1" y="1" width="264" height="32" rx="9" fill="none" stroke="{accent}" stroke-opacity="0.52" stroke-width="1"/>
+<circle class="ld" cx="88" cy="17" r="3" fill="{accent}"/>
 <text x="100" y="20.8" font-family="{FONT_MONO}" font-size="10.4" font-weight="700" letter-spacing="1.0" fill="{accent}">LIVE DEMO ↗</text>
 </svg>'''
         out[f"act-{name}-src"] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="266" height="34" viewBox="0 0 266 34" role="img" aria-label="Source code">
@@ -816,7 +929,8 @@ def build_more_cards(theme_name: str) -> dict[str, str]:
          '<polygon points="24,15 33,20 24,25 15,20" fill="none" stroke="{c}" stroke-width="1.35"/><polygon points="15,20 24,25 24,33 15,28" fill="none" stroke="{c}" stroke-width="1.35"/><polygon points="24,25 33,20 33,28 24,33" fill="{c}" fill-opacity="0.25" stroke="{c}" stroke-width="1.35"/>'),
     ]
     out: dict[str, str] = {}
-    for key, title, domain, desc, stack, accent, soft, badge, icon in specs:
+    for idx, (key, title, domain, desc, stack, accent, soft, badge, icon) in enumerate(specs):
+        delay = idx * 0.65
         badge_svg = ""
         if badge:
             badge_svg = (
@@ -824,8 +938,16 @@ def build_more_cards(theme_name: str) -> dict[str, str]:
                 f'<text x="493" y="30.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{accent}">{badge}</text>'
             )
         out[key] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="548" height="120" viewBox="0 0 548 120" role="img" aria-label="{esc(title)} — {esc(desc)}">
+<defs>
+  <style>
+    .spine {{ animation: sp 3.8s ease-in-out infinite; animation-delay: {delay:.2f}s; }}
+    .go {{ animation: go 2.8s ease-in-out infinite; animation-delay: {delay:.2f}s; }}
+    @keyframes sp {{ 0%,100% {{ opacity: 0.95; }} 50% {{ opacity: 0.42; }} }}
+    @keyframes go {{ 0%,100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(3px); }} }}
+  </style>
+</defs>
 <rect x="1" y="1" width="546" height="118" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
-<rect x="1" y="22" width="3" height="76" rx="1.5" fill="{accent}" opacity="0.88"/>
+<rect class="spine" x="1" y="22" width="3.5" height="76" rx="1.75" fill="{accent}"/>
 <g transform="translate(18, 12)">
   <rect x="6" y="6" width="36" height="36" rx="10" fill="{soft}"/>
   {icon.format(c=accent)}
@@ -835,7 +957,7 @@ def build_more_cards(theme_name: str) -> dict[str, str]:
 <text x="74" y="54" font-family="{FONT_SANS}" font-size="18.5" font-weight="720" letter-spacing="-0.4" fill="{t['ink']}">{esc(title)}</text>
 <text x="74" y="76" font-family="{FONT_SANS}" font-size="12.6" fill="{t['ink_muted']}">{esc(desc)}</text>
 <text x="74" y="99" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_dim']}">{esc(stack)}</text>
-<text x="520" y="99" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="650" fill="{accent}">REPO →</text>
+<text class="go" x="520" y="99" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="650" fill="{accent}">REPO →</text>
 </svg>'''
     return out
 
@@ -1095,14 +1217,28 @@ def build_buttons(theme_name: str) -> dict[str, str]:
                       '<path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h11.5v15H7a2.5 2.5 0 0 0-2.5 2.5z" fill="none" stroke="{c}" stroke-width="1.7" stroke-linejoin="round"/>'
                       '<path d="M4.5 20.5V5.5M7 18h11.5v3H7a2.5 2.5 0 0 1-2.5-2.5z" fill="none" stroke="{c}" stroke-width="1.7" stroke-linejoin="round"/>'),
     }
-    return {
-        key: f'''<svg xmlns="http://www.w3.org/2000/svg" width="168" height="42" viewBox="0 0 168 42" role="img" aria-label="{label}">
-<rect x="1" y="1" width="166" height="40" rx="10" fill="{t['surface']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
+    res: dict[str, str] = {}
+    for idx, (key, (label, accent, icon)) in enumerate(specs.items()):
+        delay = idx * 0.55
+        res[key] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="168" height="42" viewBox="0 0 168 42" role="img" aria-label="{label}">
+<defs>
+  <clipPath id="{key}-c"><rect x="1" y="1" width="166" height="40" rx="10"/></clipPath>
+  <linearGradient id="{key}-s" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
+    <stop offset="50%" stop-color="{accent}" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+  </linearGradient>
+  <style>.sh {{ animation: sh 6.2s ease-in-out infinite; animation-delay: {delay:.2f}s; }} @keyframes sh {{ 0% {{ transform: translateX(-120px); }} 42%,100% {{ transform: translateX(200px); }} }}</style>
+</defs>
+<g clip-path="url(#{key}-c)">
+  <rect x="1" y="1" width="166" height="40" rx="10" fill="{t['surface']}"/>
+  <rect class="sh" x="0" y="0" width="90" height="42" fill="url(#{key}-s)"/>
+</g>
+<rect x="1" y="1" width="166" height="40" rx="10" fill="none" stroke="{t['border_hi']}" stroke-width="1.2"/>
 <g transform="translate(26, 9)">{icon.format(c=accent)}</g>
 <text x="58" y="25.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="{t['ink']}">{label}</text>
 </svg>'''
-        for key, (label, accent, icon) in specs.items()
-    }
+    return res
 
 
 # ---------------------------------------------------------------------------
