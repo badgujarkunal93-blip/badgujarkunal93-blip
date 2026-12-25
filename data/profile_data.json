@@ -3,9 +3,9 @@
   "name": "Kunal Badgujar",
   "initials": "KB",
   "location": "Pune, India",
-  "coords": "18.67° N, 73.89° E",
-  "education": "B.Tech CSE (AI & ML) · MIT AOE Pune '29",
-  "role": "Open-Source & AI Dev Intern · Vicharanashala, IIT Ropar",
+  "coords": "18.67\u00b0 N, 73.89\u00b0 E",
+  "education": "B.Tech CSE (AI & ML) \u00b7 MIT AOE Pune '29",
+  "role": "Open-Source & AI Dev Intern \u00b7 Vicharanashala, IIT Ropar",
   "tagline": "Practical AI products. Interactive systems that show their work.",
   "email": "badgujarkunal93@gmail.com",
   "linkedin_url": "https://linkedin.com/in/kunal-badgujar-264b98382",
@@ -14,30 +14,54 @@
   "stats": {
     "own_repos": 34,
     "live_demos": 15,
-    "contributions_year": 507,
-    "active_days": 84,
+    "contributions_year": 511,
+    "active_days": 85,
     "longest_streak": 5,
-    "current_streak": 3,
+    "current_streak": 4,
     "peak_count": 28,
     "peak_date": "2026-04-12"
   },
   "languages": [
-    { "name": "TypeScript",       "bytes": 6175373, "pct": 82.6 },
-    { "name": "JavaScript",       "bytes": 589226,  "pct": 7.9  },
-    { "name": "Python",           "bytes": 485343,  "pct": 6.5  },
-    { "name": "CSS",              "bytes": 199450,  "pct": 2.7  },
-    { "name": "GDScript / Other", "bytes": 29237,   "pct": 0.3  }
+    {
+      "name": "TypeScript",
+      "bytes": 6350742,
+      "pct": 63.7
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 1900607,
+      "pct": 19.1
+    },
+    {
+      "name": "HTML",
+      "bytes": 734936,
+      "pct": 7.4
+    },
+    {
+      "name": "Python",
+      "bytes": 583228,
+      "pct": 5.9
+    },
+    {
+      "name": "GDScript / Other",
+      "bytes": 397097,
+      "pct": 4.0
+    }
   ],
   "flagships": {
     "sarasai": {
       "name": "sarasai",
       "title": "Saras AI",
       "badge": "LIVE",
-      "metric": "34 ch · 68 quizzes",
-      "eyebrow": "01 · ACTIVE LEARNING",
-      "subtitle": "Video lectures → active revision.",
+      "metric": "34 ch \u00b7 68 quizzes",
+      "eyebrow": "01 \u00b7 ACTIVE LEARNING",
+      "subtitle": "Video lectures \u2192 active revision.",
       "detail": "Turns missed quiz checkpoints into|cited, scheduled study tasks.",
-      "chips": ["Next.js", "TypeScript", "Prisma"],
+      "chips": [
+        "Next.js",
+        "TypeScript",
+        "Prisma"
+      ],
       "url": "https://github.com/badgujarkunal93-blip/sarasai",
       "site": "https://sarasai.vercel.app"
     },
@@ -45,11 +69,15 @@
       "name": "SML-Code-Optimiser",
       "title": "Optima AI",
       "badge": "LIVE",
-      "metric": "Groq · Piston",
-      "eyebrow": "02 · CODE OPTIMIZER",
+      "metric": "Groq \u00b7 Piston",
+      "eyebrow": "02 \u00b7 CODE OPTIMIZER",
       "subtitle": "Autonomous code refactoring engine.",
       "detail": "Sandboxed checks, benchmarking &|micropayment flow via Algorand.",
-      "chips": ["Next.js", "Python", "Algorand"],
+      "chips": [
+        "Next.js",
+        "Python",
+        "Algorand"
+      ],
       "url": "https://github.com/badgujarkunal93-blip/SML-Code-Optimiser",
       "site": "https://sml-code-optimiser.vercel.app"
     },
@@ -58,10 +86,14 @@
       "title": "Locentra",
       "badge": "LIVE",
       "metric": "2D / 3D Lab",
-      "eyebrow": "03 · SPATIAL RESEARCH",
+      "eyebrow": "03 \u00b7 SPATIAL RESEARCH",
       "subtitle": "Indoor positioning simulation platform.",
       "detail": "Evaluates localization solvers under|noise, multipath & obstacles.",
-      "chips": ["Three.js", "FastAPI", "SciPy"],
+      "chips": [
+        "Three.js",
+        "FastAPI",
+        "SciPy"
+      ],
       "url": "https://github.com/badgujarkunal93-blip/Locentra",
       "site": "https://locentra-olive.vercel.app"
     },
@@ -70,10 +102,14 @@
       "title": "StudyMate",
       "badge": "LIVE",
       "metric": "Hacktoberfest '26",
-      "eyebrow": "04 · AI STUDY PARTNER",
+      "eyebrow": "04 \u00b7 AI STUDY PARTNER",
       "subtitle": "Turn messy notes into mastery.",
       "detail": "Structured guides, deterministic scoring|& targeted topic remediation.",
-      "chips": ["React 19", "Express", "Gemma"],
+      "chips": [
+        "React 19",
+        "Express",
+        "Gemma"
+      ],
       "url": "https://github.com/badgujarkunal93-blip/StudyMate",
       "site": "https://studymate-sable-zeta.vercel.app"
     }
