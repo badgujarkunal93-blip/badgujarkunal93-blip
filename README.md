@@ -1,121 +1,63 @@
-<!-- Profile README generated from cached/live telemetry via scripts/generate_profile.py -->
+<!-- Profile README built with zero third-party widgets via scripts/generate_profile.py -->
 
 <div align="center">
 
-<!-- HERO POSTER -->
-<a href="https://github.com/badgujarkunal93-blip?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" /><img alt="Kunal Badgujar — Systems and Applied AI Builder" src="./assets/hero-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/badgujarkunal93-blip?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" /><img alt="Kunal Badgujar — Full-Stack and Applied AI Builder" src="./assets/hero-dark.svg" width="100%" /></picture></a>
 
-<br />
-
-<!-- QUICK NAVIGATION -->
-<p>
-  <a href="https://github.com/badgujarkunal93-blip/rustpdf"><strong>RustPDF</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/badgujarkunal93-blip/DeskDrop"><strong>DropDock</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/badgujarkunal93-blip/sarasai"><strong>Saras AI</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser"><strong>Optima AI</strong></a> &nbsp;·&nbsp;
-  <a href="https://linkedin.com/in/kunal-badgujar-264b98382">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="mailto:badgujarkunal93@gmail.com">Email</a>
+<p align="center">
+<a href="https://github.com/badgujarkunal93-blip/sarasai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-saras-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-saras-light.svg" /><img alt="Saras AI" src="./assets/nav-saras-dark.svg" height="32" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-optima-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-optima-light.svg" /><img alt="Optima AI" src="./assets/nav-optima-dark.svg" height="32" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/Locentra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-locentra-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-locentra-light.svg" /><img alt="Locentra" src="./assets/nav-locentra-dark.svg" height="32" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/StudyMate"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-studymate-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-studymate-light.svg" /><img alt="StudyMate" src="./assets/nav-studymate-dark.svg" height="32" /></picture></a>&nbsp;<a href="https://linkedin.com/in/kunal-badgujar-264b98382"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/nav-linkedin-dark.svg" height="32" /></picture></a>&nbsp;<a href="mailto:badgujarkunal93@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-email-light.svg" /><img alt="Email" src="./assets/nav-email-dark.svg" height="32" /></picture></a>
 </p>
 
-<!-- NEOFETCH TERMINAL + ENGINEERING TRACKS -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-  <img alt="Developer profile terminal and three core engineering tracks" src="./assets/terminal-dark.svg" width="100%" />
-</picture>
-
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" /><img alt="Developer profile terminal and three core engineering tracks" src="./assets/terminal-dark.svg" width="100%" /></picture>
 
 <br />
 
-### Flagship Shipped Work
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-flagship-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/sec-flagship-light.svg" /><img alt="01 Flagship Builds" src="./assets/sec-flagship-dark.svg" width="100%" /></picture>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/rustpdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-rustpdf-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-rustpdf-light.svg" /><img alt="RustPDF — 30 offline PDF tools built in Rust" src="./assets/card-rustpdf-dark.svg" width="100%" /></picture></a>
-      <p align="center">
-        <sub><a href="https://badgujarkunal93-blip.github.io/rustpdf/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/rustpdf/releases/latest">v0.2.0 Release</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/rustpdf">Source</a></sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/DeskDrop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-dropdock-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-dropdock-light.svg" /><img alt="DropDock — floating Windows dock built in Rust and Slint" src="./assets/card-dropdock-dark.svg" width="100%" /></picture></a>
-      <p align="center">
-        <sub><a href="https://badgujarkunal93-blip.github.io/DeskDrop/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/DeskDrop/releases/latest">v0.5.2 Release</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/DeskDrop">Source</a></sub>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/sarasai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-saras-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-saras-light.svg" /><img alt="Saras AI — active learning from video lectures" src="./assets/card-saras-dark.svg" width="100%" /></picture></a>
-      <p align="center">
-        <sub><a href="https://sarasai.vercel.app">Live Site</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/sarasai">Source</a></sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-optima-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-optima-light.svg" /><img alt="Optima AI — autonomous code optimization workbench" src="./assets/card-optima-dark.svg" width="100%" /></picture></a>
-      <p align="center">
-        <sub><a href="https://sml-code-optimiser.vercel.app">Live Site</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser">Source</a></sub>
-      </p>
-    </td>
-  </tr>
-</table>
+<p align="center">
+<a href="https://github.com/badgujarkunal93-blip/sarasai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-saras-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-saras-light.svg" /><img alt="Saras AI — active learning from video lectures" src="./assets/card-saras-dark.svg" width="49%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-optima-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-optima-light.svg" /><img alt="Optima AI — autonomous code refactoring engine" src="./assets/card-optima-dark.svg" width="49%" /></picture></a><br />
+<a href="https://sarasai.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-saras-live-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-saras-live-light.svg" /><img alt="Saras AI Live Demo" src="./assets/act-saras-live-dark.svg" width="24%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/sarasai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-saras-src-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-saras-src-light.svg" /><img alt="Saras AI Source Code" src="./assets/act-saras-src-dark.svg" width="24%" /></picture></a>&nbsp;<a href="https://sml-code-optimiser.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-optima-live-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-optima-live-light.svg" /><img alt="Optima AI Live Demo" src="./assets/act-optima-live-dark.svg" width="24%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-optima-src-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-optima-src-light.svg" /><img alt="Optima AI Source Code" src="./assets/act-optima-src-dark.svg" width="24%" /></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/badgujarkunal93-blip/Locentra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-locentra-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-locentra-light.svg" /><img alt="Locentra — indoor positioning simulation platform" src="./assets/card-locentra-dark.svg" width="49%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/StudyMate"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-studymate-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-studymate-light.svg" /><img alt="StudyMate — AI study partner" src="./assets/card-studymate-dark.svg" width="49%" /></picture></a><br />
+<a href="https://locentra-olive.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-locentra-live-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-locentra-live-light.svg" /><img alt="Locentra Live Demo" src="./assets/act-locentra-live-dark.svg" width="24%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/Locentra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-locentra-src-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-locentra-src-light.svg" /><img alt="Locentra Source Code" src="./assets/act-locentra-src-dark.svg" width="24%" /></picture></a>&nbsp;<a href="https://studymate-sable-zeta.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-studymate-live-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-studymate-live-light.svg" /><img alt="StudyMate Live Demo" src="./assets/act-studymate-live-dark.svg" width="24%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/StudyMate"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/act-studymate-src-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/act-studymate-src-light.svg" /><img alt="StudyMate Source Code" src="./assets/act-studymate-src-dark.svg" width="24%" /></picture></a>
+</p>
 
 <br />
 
-### Activity &amp; Language Telemetry
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-more-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/sec-more-light.svg" /><img alt="02 More Notable Work" src="./assets/sec-more-dark.svg" width="100%" /></picture>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
-    <img alt="Isometric contribution skyline and language distribution" src="./assets/telemetry-dark.svg" width="100%" />
-  </picture>
-</div>
+<p align="center">
+<a href="https://github.com/badgujarkunal93-blip/EIRENE"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/mini-eirene-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/mini-eirene-light.svg" /><img alt="EIRENE — elderly care and medication management" src="./assets/mini-eirene-dark.svg" width="49%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/Netsage-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/mini-netsage-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/mini-netsage-light.svg" /><img alt="NetSage AI — Cisco IOS fault diagnosis" src="./assets/mini-netsage-dark.svg" width="49%" /></picture></a><br />
+<a href="https://github.com/badgujarkunal93-blip/GlucoSaathi"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/mini-glucosaathi-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/mini-glucosaathi-light.svg" /><img alt="GlucoSaathi — Indian meal understanding and T1D support" src="./assets/mini-glucosaathi-dark.svg" width="49%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/VehicleVerse"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/mini-vehicleverse-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/mini-vehicleverse-light.svg" /><img alt="VehicleVerse — 3D C++ inheritance simulator" src="./assets/mini-vehicleverse-dark.svg" width="49%" /></picture></a><br />
+<a href="https://github.com/badgujarkunal93-blip/Holdout"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/mini-holdout-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/mini-holdout-light.svg" /><img alt="Holdout — 3D medieval survival shooter" src="./assets/mini-holdout-dark.svg" width="49%" /></picture></a>&nbsp;<a href="https://github.com/badgujarkunal93-blip/Digital-Portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/mini-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/mini-portfolio-light.svg" /><img alt="Digital Portfolio — 3D WebGL portfolio with Groq assistant" src="./assets/mini-portfolio-dark.svg" width="49%" /></picture></a>
+</p>
 
 <br />
 
-### More Systems &amp; Experiments
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-telemetry-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/sec-telemetry-light.svg" /><img alt="03 Activity and Language" src="./assets/sec-telemetry-dark.svg" width="100%" /></picture>
 
-| Project | Domain | Stack | What it does | Links |
-| :--- | :--- | :--- | :--- | :--- |
-| **Locentra** | Spatial Simulation | TypeScript · Python · Three.js | Evaluates indoor positioning solvers under noise and obstacles | [Demo](https://locentra-olive.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/badgujarkunal93-blip/Locentra) |
-| **NetSage AI** | Network Diagnosis | Python · Streamlit · LLMs | Deterministic Cisco IOS parsing with explainable fault review | [Code](https://github.com/badgujarkunal93-blip/Netsage-AI) |
-| **EIRENE** | Care Platform | React 19 · NestJS · PostgreSQL | Elderly care and medication management workspace | [Code](https://github.com/badgujarkunal93-blip/EIRENE) |
-| **GlucoSaathi** | Health AI Prototype | React · FastAPI · IFCT 2017 | Indian meal understanding and explainable T1D decision support | [Code](https://github.com/badgujarkunal93-blip/GlucoSaathi) |
-| **StudyMate** | EdTech | React 19 · Express · Gemma | Turns lecture notes into quizzes with deterministic scoring | [Demo](https://studymate-sable-zeta.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/badgujarkunal93-blip/StudyMate) |
-| **VehicleVerse** | 3D Education | TypeScript · Three.js | Real-time 3D simulator for C++ single and multilevel inheritance | [Demo](https://vehicleverse-inky.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/badgujarkunal93-blip/VehicleVerse) |
-| **Holdout** | Game Dev | Godot 4 · GDScript | Fast-paced 3D medieval wave survival shooter | [Code](https://github.com/badgujarkunal93-blip/Holdout) |
-| **Digital Portfolio** | WebGL / 3D | React · Three.js · GSAP | 3D developer portfolio with Groq assistant and chess engine | [Code](https://github.com/badgujarkunal93-blip/Digital-Portfolio) |
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" /><img alt="Isometric contribution skyline and language distribution" src="./assets/telemetry-dark.svg" width="100%" /></picture>
 
 <br />
 
-### Toolkit Blueprint
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-stack-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/sec-stack-light.svg" /><img alt="04 Toolkit Blueprint" src="./assets/sec-stack-dark.svg" width="100%" /></picture>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img alt="Core languages, frameworks, systems, AI, and shipping tools" src="./assets/stack-dark.svg" width="100%" />
-  </picture>
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" /><img alt="Core languages, frontend, backend, AI, and cloud tools" src="./assets/stack-dark.svg" width="100%" /></picture>
 
 <br />
 
-### Connect
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-connect-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/sec-connect-light.svg" /><img alt="05 Connect" src="./assets/sec-connect-dark.svg" width="100%" /></picture>
 
-<div align="center">
-  <p>Always up for building practical desktop tools, grounded AI systems, or contributing to thoughtful open-source repositories.</p>
+<p align="center">Always up for building practical AI products, interactive web apps, or contributing to thoughtful open-source projects.</p>
 
-  <a href="https://github.com/badgujarkunal93-blip"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-github-light.svg" /><img alt="GitHub" src="./assets/btn-github-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="https://linkedin.com/in/kunal-badgujar-264b98382"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="mailto:badgujarkunal93@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email" src="./assets/btn-email-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="https://github.com/badgujarkunal93-blip?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-repos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-repos-light.svg" /><img alt="All Repositories" src="./assets/btn-repos-dark.svg" height="40" /></picture></a>
+<p align="center">
+<a href="https://github.com/badgujarkunal93-blip"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-github-light.svg" /><img alt="GitHub" src="./assets/btn-github-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="https://linkedin.com/in/kunal-badgujar-264b98382"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="mailto:badgujarkunal93@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email" src="./assets/btn-email-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="https://github.com/badgujarkunal93-blip?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-repos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-repos-light.svg" /><img alt="All Repositories" src="./assets/btn-repos-dark.svg" height="40" /></picture></a>
+</p>
 
-  <br /><br />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" /><img alt="Build useful software. Keep it clear and explainable." src="./assets/footer-dark.svg" width="100%" /></picture>
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-    <img alt="Built to run locally. Engineered to explain itself." src="./assets/footer-dark.svg" width="100%" />
-  </picture>
+<sub>Zero third-party widgets · Auto-updated via <code>scripts/generate_profile.py</code></sub>
 
-  <sub>Zero third-party widgets · Auto-updated via <code>scripts/generate_profile.py</code></sub>
 </div>

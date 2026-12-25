@@ -4,23 +4,19 @@ Zero-dependency SVG generator for Kunal Badgujar's GitHub profile README.
 
 Produces dual-theme (Obsidian Studio dark + Drafting Paper light) bespoke
 animated SVGs with zero external fonts, scripts, or third-party widgets.
-
-Usage:
-    python scripts/generate_profile.py           # Build from cached data/*.json
-    python scripts/generate_profile.py --fetch   # Refresh live GitHub data first
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 import json
 import math
 import os
 import re
 import sys
-import urllib.error
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -33,6 +29,31 @@ CONTRIB_PATH = DATA_DIR / "contributions_cache.json"
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif"
 FONT_MONO = "'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace"
+
+# Excluded repository/language digests (kept out of public profile summary)
+EXCLUDED_REPO_HASHES = {
+    "b9f15efb485f6dce595250d984ac329a3a69dac9435ab5cb2015f8044f9cd3d0",
+    "6fbfdd0639674af88c583638ae693331c3bcf69e9f11023b164f9b7537604665",
+}
+EXCLUDED_LANG_HASHES = {
+    "521fe5c9ece1aa1f8b66228171598263574aefc6fa4ba06a61747ec81ee9f5a3",
+    "d514590f895d710729d16ecfff3947014783dd8ca59c36e44a60504671389c1f",
+    "a618021cd31d606d24579442560aefb7169a4f3cee55376f7f70d325f51f1901",
+    "86f51b17077aee2d7885528286a00aa632489cfee188cc99fbec881feb06dca7",
+}
+
+
+def _digest(name: str) -> str:
+    return hashlib.sha256(name.strip().lower().encode("utf-8")).hexdigest()
+
+
+def _is_excluded_repo(name: str) -> bool:
+    return _digest(name) in EXCLUDED_REPO_HASHES
+
+
+def _is_excluded_lang(name: str) -> bool:
+    return _digest(name) in EXCLUDED_LANG_HASHES
+
 
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
@@ -49,14 +70,13 @@ THEMES: dict[str, dict[str, str]] = {
         "grid": "#172226",
         "mint": "#5EEAD4",
         "mint_soft": "#173736",
-        "rust": "#EE8A62",
-        "rust_soft": "#341F17",
+        "coral": "#EE8A62",
+        "coral_soft": "#341F17",
         "indigo": "#A5B4FC",
         "indigo_soft": "#1E223A",
         "amber": "#F5C469",
         "amber_soft": "#332814",
         "shadow": "#050809",
-        # Skyline level colors (0..4) — top / left / right shading
         "sky_0_top": "#182327", "sky_0_left": "#11191C", "sky_0_right": "#141D21",
         "sky_1_top": "#1F5D5A", "sky_1_left": "#123837", "sky_1_right": "#174846",
         "sky_2_top": "#359E92", "sky_2_left": "#1D5E58", "sky_2_right": "#267A72",
@@ -77,14 +97,13 @@ THEMES: dict[str, dict[str, str]] = {
         "grid": "#EAE3D7",
         "mint": "#0F766E",
         "mint_soft": "#E2F2F0",
-        "rust": "#C2410C",
-        "rust_soft": "#FBEAE2",
+        "coral": "#C2410C",
+        "coral_soft": "#FBEAE2",
         "indigo": "#4338CA",
         "indigo_soft": "#E7E8FB",
         "amber": "#B45309",
         "amber_soft": "#F9EFD9",
         "shadow": "#D8CFC0",
-        # Skyline level colors (0..4)
         "sky_0_top": "#E9E2D6", "sky_0_left": "#D6CEC1", "sky_0_right": "#DFD7CA",
         "sky_1_top": "#82C2BA", "sky_1_left": "#5B9E96", "sky_1_right": "#6EB0A8",
         "sky_2_top": "#34948B", "sky_2_left": "#206D66", "sky_2_right": "#2A8078",
@@ -102,7 +121,7 @@ def esc(text: object) -> str:
 
 def http_json(url: str, token: str | None = None) -> object:
     headers = {
-        "User-Agent": "kunal-profile-svg-generator/1.0",
+        "User-Agent": "kunal-profile-svg-generator/2.0",
         "Accept": "application/vnd.github+json",
     }
     if token:
@@ -185,42 +204,29 @@ def fetch_live_data(profile: dict, contrib: dict) -> tuple[dict, dict]:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
     try:
-        user = http_json(f"https://api.github.com/users/{username}", token)
-        if isinstance(user, dict):
-            profile["stats"]["public_repos"] = user.get("public_repos", profile["stats"]["public_repos"])
-            profile["stats"]["followers"] = user.get("followers", profile["stats"]["followers"])
-    except Exception as exc:
-        print(f"[warn] user fetch skipped: {exc}", file=sys.stderr)
-
-    try:
         repos = http_json(
             f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated",
             token,
         )
         if isinstance(repos, list):
-            own = [r for r in repos if not r.get("fork")]
+            own = [
+                r for r in repos
+                if not r.get("fork")
+                and r.get("name", "").lower() != username.lower()
+                and not _is_excluded_repo(r.get("name", ""))
+            ]
             profile["stats"]["own_repos"] = len(own)
-            profile["stats"]["forks_owned"] = len(repos) - len(own)
-            profile["stats"]["total_stars"] = sum(r.get("stargazers_count", 0) for r in own)
-            profile["stats"]["total_forks"] = sum(r.get("forks_count", 0) for r in own)
+            profile["stats"]["live_demos"] = sum(1 for r in own if r.get("homepage"))
 
-            repo_map = {r["name"]: r for r in own}
-            for key, card in profile["flagships"].items():
-                if key in repo_map:
-                    card["stars"] = repo_map[key].get("stargazers_count", card["stars"])
-                    card["forks"] = repo_map[key].get("forks_count", card["forks"])
-
-            # Only aggregate language bytes when authenticated (avoids unauth 60/hr limit)
             if token:
                 lang_bytes: dict[str, int] = defaultdict(int)
                 for r in own:
-                    if r.get("name") == username:
-                        continue
                     try:
                         lb = http_json(r["languages_url"], token)
                         if isinstance(lb, dict):
                             for k, v in lb.items():
-                                lang_bytes[k] += int(v)
+                                if not _is_excluded_lang(k):
+                                    lang_bytes[k] += int(v)
                     except Exception:
                         continue
                 total_bytes = sum(lang_bytes.values())
@@ -234,7 +240,7 @@ def fetch_live_data(profile: dict, contrib: dict) -> tuple[dict, dict]:
                     ]
                     if other > 0:
                         langs.append({
-                            "name": "CSS / Other",
+                            "name": "GDScript / Other",
                             "bytes": other,
                             "pct": round(other / total_bytes * 100, 1),
                         })
@@ -289,28 +295,25 @@ def build_hero_svg(profile: dict, theme_name: str) -> str:
     glow2_op = 0.14 if theme_name == "dark" else 0.08
 
     roles = [
-        ("01", "Native Desktop Tools in Rust", t["rust"]),
-        ("02", "Active-Learning & Grounded AI", t["mint"]),
+        ("01", "Applied AI & LLM Applications", t["mint"]),
+        ("02", "Full-Stack Product Engineering", t["coral"]),
         ("03", "Interactive 3D & Simulation", t["indigo"]),
-        ("04", "Full-Stack Product Engineering", t["amber"]),
+        ("04", "Developer & Research Tools", t["amber"]),
     ]
-    role_markup = []
-    for i, (num, label, col) in enumerate(roles):
-        role_markup.append(
-            f'<g class="role-item r{i}">'
-            f'<text x="74" y="256" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{col}">{num}</text>'
-            f'<text x="100" y="256" font-family="{FONT_SANS}" font-size="13.5" font-weight="550" fill="{t["ink_soft"]}">{esc(label)}</text>'
-            f'</g>'
-        )
+    role_markup = [
+        f'<g class="role-item r{i}">'
+        f'<text x="74" y="256" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{col}">{num}</text>'
+        f'<text x="100" y="256" font-family="{FONT_SANS}" font-size="13.5" font-weight="550" fill="{t["ink_soft"]}">{esc(label)}</text>'
+        f'</g>'
+        for i, (num, label, col) in enumerate(roles)
+    ]
 
-    # Architectural background grid lines (clipped cleanly inside panel)
     grid_lines = []
     for gx in range(56, 1120, 56):
         grid_lines.append(f'<line x1="{gx}" y1="44" x2="{gx}" y2="390" stroke="{t["grid"]}" stroke-width="1"/>')
     for gy in range(88, 390, 44):
         grid_lines.append(f'<line x1="0" y1="{gy}" x2="1120" y2="{gy}" stroke="{t["grid"]}" stroke-width="1"/>')
 
-    # Right-side isometric stacked architecture sculpture (3 floating planes)
     def iso_plane(cx: float, cy: float, rx: float, ry: float, thick: float, top: str, left: str, right: str, edge: str) -> str:
         p_t = (cx, cy - ry)
         p_r = (cx + rx, cy)
@@ -326,23 +329,15 @@ def build_hero_svg(profile: dict, theme_name: str) -> str:
         )
 
     c_x = 876.0
-    plane_rust_top = "#241916" if theme_name == "dark" else "#FBECE5"
-    plane_rust_l = "#1A120F" if theme_name == "dark" else "#E9CFC2"
-    plane_rust_r = "#140D0B" if theme_name == "dark" else "#F3DFD5"
-
-    plane_mint_top = "#132929" if theme_name == "dark" else "#E4F4F2"
-    plane_mint_l = "#0D1E1E" if theme_name == "dark" else "#C2E3DE"
-    plane_mint_r = "#0A1718" if theme_name == "dark" else "#D5ECE9"
-
-    plane_ind_top = "#1B1E30" if theme_name == "dark" else "#E9EAFB"
-    plane_ind_l = "#131524" if theme_name == "dark" else "#CBCFF0"
-    plane_ind_r = "#0F111E" if theme_name == "dark" else "#DBDFF6"
+    p_bot = ("#241916", "#1A120F", "#140D0B") if theme_name == "dark" else ("#FBECE5", "#E9CFC2", "#F3DFD5")
+    p_mid = ("#132929", "#0D1E1E", "#0A1718") if theme_name == "dark" else ("#E4F4F2", "#C2E3DE", "#D5ECE9")
+    p_top = ("#1B1E30", "#131524", "#0F111E") if theme_name == "dark" else ("#E9EAFB", "#CBCFF0", "#DBDFF6")
 
     metric_items = [
-        (f"{stats['total_stars']}", "STARS EARNED", t["rust"]),
-        (f"{stats['own_repos']}", "ORIGINAL REPOS", t["mint"]),
+        (f"{stats['own_repos']}", "PROJECTS BUILT", t["coral"]),
+        (f"{stats['live_demos']}", "LIVE DEPLOYMENTS", t["mint"]),
         (f"{stats['contributions_year']:,}", "CONTRIBUTIONS / YR", t["indigo"]),
-        (f"{stats['total_forks']}", "FORKS RECEIVED", t["ink_muted"]),
+        (f"{stats['active_days']}", "ACTIVE DAYS", t["ink_muted"]),
     ]
     metrics_svg = []
     mx = 52
@@ -357,7 +352,7 @@ def build_hero_svg(profile: dict, theme_name: str) -> str:
         mx += 146
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390" role="img" aria-labelledby="hero-title hero-desc">
-<title id="hero-title">Kunal Badgujar — Systems and Applied AI Builder</title>
+<title id="hero-title">Kunal Badgujar — Full-Stack and Applied AI Builder</title>
 <desc id="hero-desc">Architectural hero banner for Kunal Badgujar, B.Tech CSE AI and ML student at MIT AOE Pune and Open-Source and AI Development Intern at Vicharanashala, IIT Ropar.</desc>
 <defs>
   <clipPath id="hero-clip"><rect x="1" y="1" width="1118" height="388" rx="18"/></clipPath>
@@ -365,12 +360,12 @@ def build_hero_svg(profile: dict, theme_name: str) -> str:
     <stop offset="0%" stop-color="{t['mint']}" stop-opacity="{glow_op}"/>
     <stop offset="100%" stop-color="{t['mint']}" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="glow-rust" cx="84%" cy="76%" r="28%">
-    <stop offset="0%" stop-color="{t['rust']}" stop-opacity="{glow2_op}"/>
-    <stop offset="100%" stop-color="{t['rust']}" stop-opacity="0"/>
+  <radialGradient id="glow-coral" cx="84%" cy="76%" r="28%">
+    <stop offset="0%" stop-color="{t['coral']}" stop-opacity="{glow2_op}"/>
+    <stop offset="100%" stop-color="{t['coral']}" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="{t['rust']}"/>
+    <stop offset="0%" stop-color="{t['coral']}"/>
     <stop offset="50%" stop-color="{t['mint']}"/>
     <stop offset="100%" stop-color="{t['indigo']}" stop-opacity="0.25"/>
   </linearGradient>
@@ -403,16 +398,12 @@ def build_hero_svg(profile: dict, theme_name: str) -> str:
 </defs>
 
 <g clip-path="url(#hero-clip)">
-  <!-- Base canvas & atmospheric lighting -->
   <rect x="0" y="0" width="1120" height="390" fill="{t['bg']}"/>
   <g opacity="0.55">{''.join(grid_lines)}</g>
   <rect x="0" y="0" width="1120" height="390" fill="url(#glow-mint)"/>
-  <rect x="0" y="0" width="1120" height="390" fill="url(#glow-rust)"/>
-
-  <!-- Subtle top spectrum bar -->
+  <rect x="0" y="0" width="1120" height="390" fill="url(#glow-coral)"/>
   <rect x="0" y="0" width="1120" height="2.5" fill="url(#accent-line)"/>
 
-  <!-- Header telemetry bar -->
   <rect x="0" y="2.5" width="1120" height="41.5" fill="{t['surface']}" fill-opacity="0.72"/>
   <line x1="0" y1="44" x2="1120" y2="44" stroke="{t['border']}" stroke-width="1"/>
   <circle cx="52" cy="24" r="4" fill="{t['mint']}" class="pulse"/>
@@ -420,60 +411,45 @@ def build_hero_svg(profile: dict, theme_name: str) -> str:
   <text x="68" y="28" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.1" fill="{t['ink_muted']}">PUNE, IN  ·  {esc(profile['coords'])}</text>
   <text x="1068" y="28" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="500" letter-spacing="0.8" fill="{t['ink_muted']}">MIT AOE '29  ·  <tspan fill="{t['mint']}">IIT ROPAR INTERN</tspan></text>
 
-  <!-- Vertical subtle split line -->
   <line x1="658" y1="44" x2="658" y2="390" stroke="{t['border']}" stroke-width="1" stroke-dasharray="3 5" opacity="0.8"/>
 
-  <!-- Left column identity -->
-  <rect x="52" y="88" width="16" height="2" rx="1" fill="{t['rust']}"/>
-  <text x="76" y="93" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.8" fill="{t['rust']}">SYSTEMS &amp; APPLIED AI BUILDER</text>
+  <rect x="52" y="88" width="16" height="2" rx="1" fill="{t['coral']}"/>
+  <text x="76" y="93" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.8" fill="{t['coral']}">FULL-STACK &amp; APPLIED AI BUILDER</text>
 
   <text x="50" y="160" font-family="{FONT_SANS}" font-size="60" font-weight="750" letter-spacing="-2.1" fill="{t['ink']}">{esc(profile['name'])}</text>
+  <text x="52" y="198" font-family="{FONT_SANS}" font-size="19" font-weight="400" letter-spacing="-0.2" fill="{t['ink_soft']}">{esc(profile['tagline'])}</text>
 
-  <text x="52" y="198" font-family="{FONT_SANS}" font-size="20" font-weight="400" letter-spacing="-0.2" fill="{t['ink_soft']}">{esc(profile['tagline'])}</text>
-
-  <!-- Role cycling capsule -->
-  <rect x="52" y="232" width="328" height="38" rx="19" fill="{t['surface_2']}" stroke="{t['border_hi']}" stroke-width="1"/>
+  <rect x="52" y="232" width="336" height="38" rx="19" fill="{t['surface_2']}" stroke="{t['border_hi']}" stroke-width="1"/>
   {''.join(role_markup)}
 
-  <!-- Subtle divider above telemetry -->
   <line x1="52" y1="304" x2="616" y2="304" stroke="{t['border']}" stroke-width="1"/>
   {''.join(metrics_svg)}
 
-  <!-- Right architectural isometric stack -->
-  <!-- Subtle drafting crosshair & elliptical orbit -->
   <g class="orbit">
     <ellipse cx="876" cy="222" rx="184" ry="118" fill="none" stroke="{t['border_hi']}" stroke-width="1" stroke-dasharray="4 7"/>
     <ellipse cx="876" cy="222" rx="142" ry="86" fill="none" stroke="{t['border']}" stroke-width="1"/>
   </g>
-  <!-- Corner registration ticks -->
   <path d="M686 74 h14 M686 74 v14 M1066 74 h-14 M1066 74 v14 M686 364 h14 M686 364 v-14 M1066 364 h-14 M1066 364 v-14" fill="none" stroke="{t['ink_dim']}" stroke-width="1.2" opacity="0.6"/>
   <text x="700" y="88" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1" fill="{t['ink_dim']}">ARCH_MAP // 2026</text>
-  <text x="1052" y="360" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1" fill="{t['ink_dim']}">LOCAL_FIRST : TRUE</text>
+  <text x="1052" y="360" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1" fill="{t['ink_dim']}">BUILD_LOG : ACTIVE</text>
 
-  <!-- Floor shadow -->
   <polygon points="876,246 986,296 876,340 766,296" fill="{t['shadow']}" opacity="{0.36 if theme_name == 'dark' else 0.28}"/>
 
-  <!-- Vertical data bus lines behind planes -->
   <line x1="876" y1="100" x2="876" y2="306" stroke="{t['mint']}" stroke-width="1.2" opacity="0.28"/>
   <line x1="816" y1="134" x2="816" y2="286" stroke="{t['indigo']}" stroke-width="1.1" class="trace-slow" opacity="0.5"/>
-  <line x1="936" y1="134" x2="936" y2="286" stroke="{t['rust']}" stroke-width="1.1" class="trace" opacity="0.65"/>
+  <line x1="936" y1="134" x2="936" y2="286" stroke="{t['coral']}" stroke-width="1.1" class="trace" opacity="0.65"/>
 
-  <!-- Bottom plane: 01 Systems / Rust -->
   <g class="float-a">
-    {iso_plane(c_x, 266, 116, 50, 15, plane_rust_top, plane_rust_l, plane_rust_r, t['rust'])}
-    <!-- Miniature horizontal bars etched on plane -->
-    <path d="M826 258 L868 239 M846 269 L892 248 M868 279 L916 257" stroke="{t['rust']}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-    <circle cx="802" cy="266" r="3" fill="{t['rust']}"/>
-    <!-- Callout right -->
-    <line x1="992" y1="266" x2="1018" y2="266" stroke="{t['rust']}" stroke-width="1"/>
-    <text x="1024" y="263" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.8" fill="{t['rust']}">01</text>
-    <text x="1024" y="275" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{t['ink_soft']}">Rust</text>
+    {iso_plane(c_x, 266, 116, 50, 15, *p_bot, t['coral'])}
+    <path d="M826 258 L868 239 M846 269 L892 248 M868 279 L916 257" stroke="{t['coral']}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <circle cx="802" cy="266" r="3" fill="{t['coral']}"/>
+    <line x1="992" y1="266" x2="1018" y2="266" stroke="{t['coral']}" stroke-width="1"/>
+    <text x="1024" y="263" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.8" fill="{t['coral']}">01</text>
+    <text x="1024" y="275" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{t['ink_soft']}">Web</text>
   </g>
 
-  <!-- Middle plane: 02 Applied AI -->
   <g class="float-b">
-    {iso_plane(c_x, 202, 116, 50, 15, plane_mint_top, plane_mint_l, plane_mint_r, t['mint'])}
-    <!-- Etched node graph on middle plane -->
+    {iso_plane(c_x, 202, 116, 50, 15, *p_mid, t['mint'])}
     <path d="M830 202 L876 180 L924 200 L876 222 Z" fill="none" stroke="{t['mint']}" stroke-width="1.1" opacity="0.45"/>
     <path d="M830 202 L924 200 M876 180 L876 222" stroke="{t['mint']}" stroke-width="1" opacity="0.35"/>
     <circle cx="830" cy="202" r="3.5" fill="{t['mint']}"/>
@@ -481,37 +457,78 @@ def build_hero_svg(profile: dict, theme_name: str) -> str:
     <circle cx="924" cy="200" r="3.5" fill="{t['mint']}"/>
     <circle cx="876" cy="222" r="3.5" fill="{t['mint']}"/>
     <circle cx="876" cy="201" r="5" fill="{t['mint']}" class="pulse"/>
-    <!-- Callout left -->
     <line x1="760" y1="202" x2="736" y2="202" stroke="{t['mint']}" stroke-width="1"/>
     <text x="730" y="199" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.8" fill="{t['mint']}">02</text>
     <text x="730" y="211" text-anchor="end" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{t['ink_soft']}">AI</text>
   </g>
 
-  <!-- Top plane: 03 3D & Sim -->
   <g class="float-c">
-    {iso_plane(c_x, 138, 116, 50, 15, plane_ind_top, plane_ind_l, plane_ind_r, t['indigo'])}
-    <!-- Isometric mini wireframe cube floating above top plane -->
+    {iso_plane(c_x, 138, 116, 50, 15, *p_top, t['indigo'])}
     <polygon points="876,97 902,109 876,121 850,109" fill="{t['indigo']}" fill-opacity="0.22" stroke="{t['indigo']}" stroke-width="1.3"/>
     <polygon points="850,109 876,121 876,146 850,134" fill="{t['indigo']}" fill-opacity="0.14" stroke="{t['indigo']}" stroke-width="1.2"/>
     <polygon points="876,121 902,109 902,134 876,146" fill="{t['indigo']}" fill-opacity="0.32" stroke="{t['indigo']}" stroke-width="1.2"/>
     <circle cx="876" cy="121" r="2.6" fill="{t['ink']}"/>
-    <!-- Callout right -->
     <line x1="992" y1="138" x2="1018" y2="138" stroke="{t['indigo']}" stroke-width="1"/>
     <text x="1024" y="135" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.8" fill="{t['indigo']}">03</text>
     <text x="1024" y="147" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{t['ink_soft']}">3D</text>
   </g>
 
-  <!-- Subtle film grain texture -->
   <rect x="0" y="0" width="1120" height="390" filter="url(#hero-grain)" opacity="0.8"/>
 </g>
-
-<!-- Outer precision border -->
 <rect x="1" y="1" width="1118" height="388" rx="18" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
 </svg>'''
 
 
 # ---------------------------------------------------------------------------
-# 2. TERMINAL NEOFETCH + ENGINEERING TRACKS (1120 x 288)
+# 2. QUICK-NAV DOCK PILLS (130 x 34 each — 6 across in a single clean row)
+# ---------------------------------------------------------------------------
+def build_nav_pills(theme_name: str) -> dict[str, str]:
+    t = THEMES[theme_name]
+    specs = [
+        ("nav-saras", "SARAS AI", t["indigo"]),
+        ("nav-optima", "OPTIMA AI", t["amber"]),
+        ("nav-locentra", "LOCENTRA", t["mint"]),
+        ("nav-studymate", "STUDYMATE", t["coral"]),
+        ("nav-linkedin", "LINKEDIN", t["indigo"]),
+        ("nav-email", "EMAIL", t["mint"]),
+    ]
+    out: dict[str, str] = {}
+    for key, label, col in specs:
+        out[key] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="130" height="34" viewBox="0 0 130 34" role="img" aria-label="{label}">
+<rect x="1" y="1" width="128" height="32" rx="16" fill="{t['surface']}" stroke="{t['border_hi']}" stroke-width="1"/>
+<circle cx="20" cy="17" r="3" fill="{col}"/>
+<text x="31" y="20.8" font-family="{FONT_MONO}" font-size="10.2" font-weight="650" letter-spacing="0.8" fill="{t['ink_soft']}">{esc(label)}</text>
+<text x="115" y="20.8" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_dim']}">↗</text>
+</svg>'''
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 3. SECTION HEADER STRIPS (1120 x 42)
+# ---------------------------------------------------------------------------
+def build_section_headers(theme_name: str) -> dict[str, str]:
+    t = THEMES[theme_name]
+    sections = [
+        ("sec-flagship", "01", "FLAGSHIP BUILDS", "4 live apps", t["indigo"]),
+        ("sec-more", "02", "MORE NOTABLE WORK", "6 selected projects", t["coral"]),
+        ("sec-telemetry", "03", "ACTIVITY & LANGUAGE", "auto-refreshed", t["mint"]),
+        ("sec-stack", "04", "TOOLKIT BLUEPRINT", "core stack", t["amber"]),
+        ("sec-connect", "05", "CONNECT", "open to collaborate", t["mint"]),
+    ]
+    out: dict[str, str] = {}
+    for key, num, title, meta, col in sections:
+        out[key] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="42" viewBox="0 0 1120 42" role="img" aria-label="{esc(title)}">
+<rect x="0" y="15" width="3" height="14" rx="1.5" fill="{col}"/>
+<text x="14" y="26" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="{col}">{num}</text>
+<text x="38" y="26" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="{t['ink']}">{esc(title)}</text>
+<line x1="{len(title)*11 + 56}" y1="22" x2="{1096 - len(meta)*7.3 - 14:.1f}" y2="22" stroke="{t['border']}" stroke-width="1"/>
+<text x="1116" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" letter-spacing="0.9" fill="{t['ink_dim']}">{esc(meta.upper())}</text>
+</svg>'''
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 4. TERMINAL NEOFETCH + ENGINEERING TRACKS (1120 x 288)
 # ---------------------------------------------------------------------------
 def build_terminal_svg(profile: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
@@ -519,9 +536,9 @@ def build_terminal_svg(profile: dict, theme_name: str) -> str:
         ("edu", "B.Tech CSE (AI & ML), MIT AOE Pune"),
         ("intern", "Vicharanashala Lab, IIT Ropar"),
         ("base", "Pune, Maharashtra, India"),
-        ("stack", "Rust · TypeScript · Python · Godot 4"),
-        ("ships", "RustPDF v0.2 · DropDock v0.5 · Saras"),
-        ("ethos", "Local-first, fast, explainable"),
+        ("stack", "TypeScript · Python · C++ · Godot 4"),
+        ("builds", "Saras AI · Optima AI · Locentra"),
+        ("ethos", "Practical, fast, explainable"),
     ]
     kv_svg = []
     ry = 96
@@ -535,21 +552,18 @@ def build_terminal_svg(profile: dict, theme_name: str) -> str:
         )
         ry += 23
 
-    swatches = [t["rust"], t["amber"], t["mint"], t["indigo"], t["ink_soft"]]
-    sw_svg = [
-        f'<circle cx="{52 + i * 20}" cy="236" r="5.5" fill="{c}"/>'
-        for i, c in enumerate(swatches)
-    ]
+    swatches = [t["coral"], t["amber"], t["mint"], t["indigo"], t["ink_soft"]]
+    sw_svg = [f'<circle cx="{52 + i * 20}" cy="236" r="5.5" fill="{c}"/>' for i, c in enumerate(swatches)]
 
     tracks = [
-        ("01", "Native Desktop & Systems", "Rust · egui · Slint · Win32 · SQLite", t["rust"], t["rust_soft"],
-         '<rect x="676" y="81" width="18" height="14" rx="2.5" fill="none" stroke="{c}" stroke-width="1.5"/>'
-         '<path d="M681 99 h8 M685 95 v4" stroke="{c}" stroke-width="1.5" stroke-linecap="round"/>'),
-        ("02", "Grounded AI & Full-Stack", "Next.js · TS · Python · FastAPI · Prisma", t["mint"], t["mint_soft"],
-         '<circle cx="685" cy="153" r="3" fill="{c}"/>'
-         '<circle cx="677" cy="164" r="2.2" fill="{c}" opacity="0.7"/>'
-         '<circle cx="693" cy="164" r="2.2" fill="{c}" opacity="0.7"/>'
-         '<path d="M685 156 L677 162 M685 156 L693 162 M679 164 H691" stroke="{c}" stroke-width="1.2"/>'),
+        ("01", "Applied AI & LLM Systems", "RAG · Groq · Gemini · FastAPI · Eval", t["mint"], t["mint_soft"],
+         '<circle cx="685" cy="81" r="3" fill="{c}"/>'
+         '<circle cx="677" cy="92" r="2.2" fill="{c}" opacity="0.7"/>'
+         '<circle cx="693" cy="92" r="2.2" fill="{c}" opacity="0.7"/>'
+         '<path d="M685 84 L677 90 M685 84 L693 90 M679 92 H691" stroke="{c}" stroke-width="1.2"/>'),
+        ("02", "Full-Stack Web Engineering", "Next.js · React 19 · TS · Prisma · SQL", t["coral"], t["coral_soft"],
+         '<rect x="676" y="153" width="18" height="14" rx="2.5" fill="none" stroke="{c}" stroke-width="1.5"/>'
+         '<path d="M681 171 h8 M685 167 v4" stroke="{c}" stroke-width="1.5" stroke-linecap="round"/>'),
         ("03", "3D, Simulation & Games", "Three.js · WebGL · Godot 4 · NumPy", t["indigo"], t["indigo_soft"],
          '<polygon points="685,221 694,226 685,231 676,226" fill="none" stroke="{c}" stroke-width="1.35"/>'
          '<polygon points="676,226 685,231 685,241 676,236" fill="none" stroke="{c}" stroke-width="1.35"/>'
@@ -580,38 +594,31 @@ def build_terminal_svg(profile: dict, theme_name: str) -> str:
   </style>
 </defs>
 
-<!-- LEFT CARD: Neofetch Terminal -->
 <rect x="1" y="1" width="616" height="286" rx="16" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
 <path d="M1 17 a16 16 0 0 1 16 -16 h584 a16 16 0 0 1 16 16 v22 h-616 z" fill="{t['surface_2']}"/>
 <line x1="1" y1="39" x2="617" y2="39" stroke="{t['border']}" stroke-width="1"/>
-<!-- Window controls -->
-<circle cx="23" cy="20" r="5" fill="{t['rust']}" opacity="0.88"/>
+<circle cx="23" cy="20" r="5" fill="{t['coral']}" opacity="0.88"/>
 <circle cx="40" cy="20" r="5" fill="{t['amber']}" opacity="0.88"/>
 <circle cx="57" cy="20" r="5" fill="{t['mint']}" opacity="0.88"/>
 <text x="309" y="24" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{t['ink_muted']}">kunal@pune — zsh · neofetch</text>
 <text x="594" y="24" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['ink_dim']}">UTF-8</text>
 
-<!-- Custom geometric KB monogram box -->
 <rect x="28" y="60" width="136" height="154" rx="12" fill="{t['surface_2']}" stroke="{t['border']}" stroke-width="1"/>
 <path d="M40 72 h10 M40 72 v10 M152 72 h-10 M152 72 v10 M40 202 h10 M40 202 v-10 M152 202 h-10 M152 202 v-10" fill="none" stroke="{t['ink_dim']}" stroke-width="1.2"/>
-<!-- Wireframe isometric diamond behind monogram -->
 <polygon points="96,86 132,106 132,146 96,166 60,146 60,106" fill="{t['mint']}" fill-opacity="0.06" stroke="{t['mint']}" stroke-width="1.2" opacity="0.7"/>
-<polygon points="96,95 124,111 124,141 96,157 68,141 68,111" fill="none" stroke="{t['rust']}" stroke-width="1" stroke-dasharray="3 3" opacity="0.75"/>
+<polygon points="96,95 124,111 124,141 96,157 68,141 68,111" fill="none" stroke="{t['coral']}" stroke-width="1" stroke-dasharray="3 3" opacity="0.75"/>
 <text x="96" y="137" text-anchor="middle" font-family="{FONT_SANS}" font-size="30" font-weight="800" letter-spacing="-1.5" fill="{t['ink']}">KB</text>
 <text x="96" y="191" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.4" fill="{t['ink_dim']}">DEV · 2026</text>
 {''.join(sw_svg)}
 
-<!-- Key-value neofetch output -->
-<text x="196" y="70" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{t['rust']}">kunal<tspan fill="{t['ink_dim']}">@</tspan><tspan fill="{t['mint']}">badgujar</tspan></text>
+<text x="196" y="70" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{t['coral']}">kunal<tspan fill="{t['ink_dim']}">@</tspan><tspan fill="{t['mint']}">badgujar</tspan></text>
 <line x1="196" y1="78" x2="578" y2="78" stroke="{t['border_hi']}" stroke-width="1"/>
 {''.join(kv_svg)}
 
-<!-- Bottom prompt -->
 <line x1="196" y1="234" x2="578" y2="234" stroke="{t['border']}" stroke-width="1"/>
 <text x="196" y="257" font-family="{FONT_MONO}" font-size="11.5" fill="{t['ink_muted']}"><tspan fill="{t['mint']}">➜</tspan> ~ <tspan fill="{t['ink']}">./status</tspan>  <tspan fill="{t['ink_dim']}">—</tspan>  <tspan fill="{t['ink_soft']}">open to collaborate</tspan></text>
 <rect x="456" y="246" width="7" height="13" rx="1" fill="{t['mint']}" class="blink"/>
 
-<!-- RIGHT CARD: Engineering Tracks -->
 <rect x="637" y="1" width="482" height="286" rx="16" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
 <text x="656" y="34" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.4" fill="{t['ink_muted']}">ENGINEERING TRACKS</text>
 <text x="1100" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_dim']}">03 / CORE</text>
@@ -621,7 +628,220 @@ def build_terminal_svg(profile: dict, theme_name: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 3. ISOMETRIC CONTRIBUTION SKYLINE + LANGUAGE DNA (1120 x 392)
+# 5. FLAGSHIP BENTO CARDS (548 x 240) + ACTION MINI-PILLS (266 x 34)
+# ---------------------------------------------------------------------------
+def card_shell(t: dict, eyebrow: str, badge: str, title: str, sub: str, detail: str, chips: list[str], accent: str, accent_soft: str, metric: str, art_svg: str, cid: str, css: str = "") -> str:
+    chip_svg = []
+    cx = 28
+    for ch in chips:
+        cw = max(46, len(ch) * 7.1 + 18)
+        chip_svg.append(
+            f'<rect x="{cx:.1f}" y="192" width="{cw:.1f}" height="24" rx="6" fill="{t["surface_2"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{cx + cw/2:.1f}" y="207.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.2" fill="{t["ink_soft"]}">{esc(ch)}</text>'
+        )
+        cx += cw + 8
+
+    bw = max(46, len(badge) * 6.8 + 16)
+    lines = detail.split("|")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="548" height="240" viewBox="0 0 548 240" role="img" aria-labelledby="{cid}-t">
+<title id="{cid}-t">{esc(title)} — {esc(sub)}</title>
+<defs>
+  <clipPath id="{cid}-clip"><rect x="1" y="1" width="546" height="238" rx="16"/></clipPath>
+  <radialGradient id="{cid}-glow" cx="85%" cy="48%" r="45%">
+    <stop offset="0%" stop-color="{accent}" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+  </radialGradient>
+  <style>{css}</style>
+</defs>
+<g clip-path="url(#{cid}-clip)">
+  <rect x="0" y="0" width="548" height="240" fill="{t['surface']}"/>
+  <rect x="0" y="0" width="548" height="240" fill="url(#{cid}-glow)"/>
+  <rect x="0" y="0" width="548" height="3" fill="{accent}" opacity="0.9"/>
+
+  <text x="28" y="34" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{accent}">{esc(eyebrow)}</text>
+  <text x="{520 - bw - 10:.1f}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{t['ink_muted']}">{esc(metric)}</text>
+  <rect x="{520 - bw:.1f}" y="19" width="{bw:.1f}" height="21" rx="10.5" fill="{accent_soft}" stroke="{accent}" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="{520 - bw/2:.1f}" y="33" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" fill="{accent}">{esc(badge)}</text>
+
+  {art_svg}
+
+  <text x="28" y="90" font-family="{FONT_SANS}" font-size="29" font-weight="760" letter-spacing="-0.8" fill="{t['ink']}">{esc(title)}</text>
+  <text x="28" y="118" font-family="{FONT_SANS}" font-size="14" font-weight="550" fill="{t['ink_soft']}">{esc(sub)}</text>
+  <text x="28" y="142" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_muted']}">{esc(lines[0].strip())}</text>
+  <text x="28" y="160" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_muted']}">{esc(lines[1].strip() if len(lines) > 1 else '')}</text>
+  <text x="520" y="208" text-anchor="end" font-family="{FONT_MONO}" font-size="10.6" font-weight="600" fill="{accent}">OPEN →</text>
+  {''.join(chip_svg)}
+</g>
+<rect x="1" y="1" width="546" height="238" rx="16" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
+</svg>'''
+
+
+def build_flagship_cards(profile: dict, theme_name: str) -> dict[str, str]:
+    t = THEMES[theme_name]
+    fl = profile["flagships"]
+    out: dict[str, str] = {}
+
+    # 1. Saras AI — lecture player + checkpoint dots
+    sa = fl["sarasai"]
+    sa_art = f'''
+    <g transform="translate(348, 68)">
+      <rect x="8" y="8" width="160" height="104" rx="11" fill="{t['bg']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
+      <rect x="18" y="18" width="140" height="56" rx="7" fill="{t['indigo_soft']}" stroke="{t['indigo']}" stroke-opacity="0.4" stroke-width="1"/>
+      <polygon points="82,36 82,56 100,46" fill="{t['indigo']}"/>
+      <line x1="22" y1="88" x2="154" y2="88" stroke="{t['border_hi']}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="22" y1="88" x2="108" y2="88" stroke="{t['indigo']}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="52" cy="88" r="4.5" fill="{t['mint']}"/>
+      <circle cx="88" cy="88" r="4.5" fill="{t['coral']}" class="dotpulse"/>
+      <circle cx="128" cy="88" r="4" fill="{t['surface_3']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
+      <text x="22" y="104" font-family="{FONT_MONO}" font-size="8.4" fill="{t['ink_dim']}">34 CH · 68 QUIZZES</text>
+    </g>'''
+    out["card-saras"] = card_shell(
+        t, sa["eyebrow"], sa["badge"], sa["title"], sa["subtitle"], sa["detail"],
+        sa["chips"], t["indigo"], t["indigo_soft"], sa["metric"], sa_art, "c-sa",
+        ".dotpulse { animation: dp 2.2s ease-in-out infinite; } @keyframes dp { 0%,100% { r: 4.5; opacity: 1; } 50% { r: 6.2; opacity: 0.55; } }",
+    )
+
+    # 2. Optima AI — code diff + animated benchmark bar
+    op = fl["SML-Code-Optimiser"]
+    op_art = f'''
+    <g transform="translate(348, 68)">
+      <rect x="8" y="8" width="160" height="104" rx="11" fill="{t['bg']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
+      <rect x="20" y="21" width="110" height="5" rx="2.5" fill="{t['coral']}" opacity="0.55"/>
+      <rect x="20" y="32" width="132" height="5" rx="2.5" fill="{t['coral']}" opacity="0.4"/>
+      <rect x="20" y="43" width="88" height="5" rx="2.5" fill="{t['coral']}" opacity="0.32"/>
+      <line x1="20" y1="57" x2="156" y2="57" stroke="{t['border']}" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="20" y="67" width="76" height="5" rx="2.5" fill="{t['mint']}" opacity="0.9"/>
+      <rect x="20" y="78" width="52" height="5" rx="2.5" fill="{t['mint']}" opacity="0.72"/>
+      <rect x="20" y="94" width="136" height="7" rx="3.5" fill="{t['surface_2']}"/>
+      <rect x="20" y="94" width="96" height="7" rx="3.5" fill="{t['amber']}" class="bench"/>
+    </g>'''
+    out["card-optima"] = card_shell(
+        t, op["eyebrow"], op["badge"], op["title"], op["subtitle"], op["detail"],
+        op["chips"], t["amber"], t["amber_soft"], op["metric"], op_art, "c-op",
+        ".bench { animation: bench 3.2s ease-in-out infinite; } @keyframes bench { 0%,100% { width: 58px; } 50% { width: 122px; } }",
+    )
+
+    # 3. Locentra — animated indoor localization anchor grid & radar pulse
+    lo = fl["Locentra"]
+    lo_art = f'''
+    <g transform="translate(348, 68)">
+      <rect x="8" y="8" width="160" height="104" rx="11" fill="{t['bg']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
+      <path d="M40 18 V102 M72 18 V102 M104 18 V102 M136 18 V102 M18 40 H158 M18 66 H158 M18 92 H158" stroke="{t['grid']}" stroke-width="1"/>
+      <circle cx="92" cy="58" r="18" fill="none" stroke="{t['mint']}" stroke-opacity="0.45" stroke-width="1.1" class="ring"/>
+      <circle cx="92" cy="58" r="34" fill="none" stroke="{t['mint']}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="34" y1="30" x2="92" y2="58" stroke="{t['mint']}" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.6"/>
+      <line x1="142" y1="34" x2="92" y2="58" stroke="{t['indigo']}" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.6"/>
+      <line x1="48" y1="90" x2="92" y2="58" stroke="{t['coral']}" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.6"/>
+      <circle cx="34" cy="30" r="3.5" fill="{t['mint']}"/>
+      <circle cx="142" cy="34" r="3.5" fill="{t['indigo']}"/>
+      <circle cx="48" cy="90" r="3.5" fill="{t['coral']}"/>
+      <circle cx="92" cy="58" r="4.5" fill="{t['mint']}" class="target"/>
+      <circle cx="92" cy="58" r="2" fill="{t['bg']}"/>
+    </g>'''
+    out["card-locentra"] = card_shell(
+        t, lo["eyebrow"], lo["badge"], lo["title"], lo["subtitle"], lo["detail"],
+        lo["chips"], t["mint"], t["mint_soft"], lo["metric"], lo_art, "c-lo",
+        ".ring { transform-origin: 92px 58px; animation: ringPulse 2.8s ease-in-out infinite; } @keyframes ringPulse { 0%,100% { transform: scale(0.88); opacity: 0.7; } 50% { transform: scale(1.18); opacity: 0.2; } } .target { animation: tPulse 2.2s ease-in-out infinite; } @keyframes tPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }",
+    )
+
+    # 4. StudyMate — stacked study cards + animated mastery bars
+    sm = fl["StudyMate"]
+    sm_art = f'''
+    <g transform="translate(348, 68)">
+      <rect x="26" y="18" width="128" height="86" rx="9" fill="{t['surface_3']}" stroke="{t['border_hi']}" stroke-width="1" transform="rotate(-4 90 61)"/>
+      <rect x="16" y="12" width="144" height="96" rx="10" fill="{t['bg']}" stroke="{t['coral']}" stroke-opacity="0.7" stroke-width="1.3"/>
+      <text x="30" y="34" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{t['coral']}">MASTERY CHECK</text>
+      <circle cx="142" cy="30" r="4" fill="{t['mint']}"/>
+      <rect x="30" y="47" width="114" height="6" rx="3" fill="{t['surface_2']}"/>
+      <rect x="30" y="47" width="92" height="6" rx="3" fill="{t['mint']}" class="mbar"/>
+      <rect x="30" y="62" width="114" height="6" rx="3" fill="{t['surface_2']}"/>
+      <rect x="30" y="62" width="68" height="6" rx="3" fill="{t['amber']}"/>
+      <rect x="30" y="77" width="114" height="6" rx="3" fill="{t['surface_2']}"/>
+      <rect x="30" y="77" width="102" height="6" rx="3" fill="{t['coral']}"/>
+      <text x="30" y="97" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink_dim']}">DETERMINISTIC SCORE</text>
+    </g>'''
+    out["card-studymate"] = card_shell(
+        t, sm["eyebrow"], sm["badge"], sm["title"], sm["subtitle"], sm["detail"],
+        sm["chips"], t["coral"], t["coral_soft"], sm["metric"], sm_art, "c-sm",
+        ".mbar { animation: mb 3.2s ease-in-out infinite; } @keyframes mb { 0%,100% { width: 72px; } 50% { width: 106px; } }",
+    )
+    return out
+
+
+def build_card_actions(theme_name: str) -> dict[str, str]:
+    t = THEMES[theme_name]
+    out: dict[str, str] = {}
+    colors = {
+        "saras": t["indigo"],
+        "optima": t["amber"],
+        "locentra": t["mint"],
+        "studymate": t["coral"],
+    }
+    for name, accent in colors.items():
+        out[f"act-{name}-live"] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="266" height="34" viewBox="0 0 266 34" role="img" aria-label="Live demo">
+<rect x="1" y="1" width="264" height="32" rx="9" fill="{t['surface_2']}" stroke="{accent}" stroke-opacity="0.52" stroke-width="1"/>
+<circle cx="88" cy="17" r="3" fill="{accent}"/>
+<text x="100" y="20.8" font-family="{FONT_MONO}" font-size="10.4" font-weight="700" letter-spacing="1.0" fill="{accent}">LIVE DEMO ↗</text>
+</svg>'''
+        out[f"act-{name}-src"] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="266" height="34" viewBox="0 0 266 34" role="img" aria-label="Source code">
+<rect x="1" y="1" width="264" height="32" rx="9" fill="{t['surface']}" stroke="{t['border_hi']}" stroke-width="1"/>
+<text x="133" y="20.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.4" font-weight="650" letter-spacing="1.0" fill="{t['ink_soft']}">SOURCE CODE →</text>
+</svg>'''
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 6. MORE NOTABLE WORK — HORIZONTAL BENTO MINI-CARDS (548 x 120)
+# ---------------------------------------------------------------------------
+def build_more_cards(theme_name: str) -> dict[str, str]:
+    t = THEMES[theme_name]
+    specs = [
+        ("mini-eirene", "EIRENE", "CARE PLATFORM", "Elderly care & medication management workspace",
+         "React 19 · NestJS · PostgreSQL", t["mint"], t["mint_soft"], "",
+         '<path d="M24 30 l-6-6 a4 4 0 0 1 5.6-5.6 L24 19.2 l0.4-0.8 a4 4 0 0 1 5.6 5.6 z" fill="none" stroke="{c}" stroke-width="1.6" stroke-linejoin="round"/>'),
+        ("mini-netsage", "NetSage AI", "NETWORK AI", "Cisco IOS fault parsing with explainable review",
+         "Python · Streamlit · Gemini · Claude", t["indigo"], t["indigo_soft"], "",
+         '<circle cx="24" cy="18" r="2.6" fill="{c}"/><circle cx="17" cy="30" r="2.4" fill="{c}"/><circle cx="31" cy="30" r="2.4" fill="{c}"/><path d="M24 20.6 L17 27.6 M24 20.6 L31 27.6 M19.4 30 H28.6" stroke="{c}" stroke-width="1.2"/>'),
+        ("mini-glucosaathi", "GlucoSaathi", "HEALTH AI PROTOTYPE", "Indian meal understanding & explainable T1D support",
+         "React · FastAPI · IFCT 2017", t["coral"], t["coral_soft"], "",
+         '<path d="M16 24 h16 a8 8 0 0 1 -16 0 z" fill="none" stroke="{c}" stroke-width="1.5"/><path d="M20 19 q1 -3 2 0 M26 19 q1 -3 2 0" fill="none" stroke="{c}" stroke-width="1.3" stroke-linecap="round"/>'),
+        ("mini-vehicleverse", "VehicleVerse", "3D SIMULATION", "Interactive 3D C++ inheritance simulator",
+         "TypeScript · Three.js · WebGL", t["amber"], t["amber_soft"], "LIVE",
+         '<path d="M15 27 l2-6 h14 l2 6 z" fill="none" stroke="{c}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="19" cy="28.5" r="2.2" fill="{c}"/><circle cx="29" cy="28.5" r="2.2" fill="{c}"/>'),
+        ("mini-holdout", "Holdout", "GAME DEV", "Fast-paced 3D medieval wave survival shooter",
+         "Godot 4 · GDScript", t["coral"], t["coral_soft"], "",
+         '<circle cx="24" cy="24" r="7.5" fill="none" stroke="{c}" stroke-width="1.5"/><path d="M24 14 v4 M24 30 v4 M14 24 h4 M30 24 h4" stroke="{c}" stroke-width="1.4" stroke-linecap="round"/><circle cx="24" cy="24" r="1.8" fill="{c}"/>'),
+        ("mini-portfolio", "Digital Portfolio", "WEBGL / 3D", "3D portfolio with Groq assistant & chess engine",
+         "React · Three.js · GSAP · Groq", t["mint"], t["mint_soft"], "",
+         '<polygon points="24,15 33,20 24,25 15,20" fill="none" stroke="{c}" stroke-width="1.35"/><polygon points="15,20 24,25 24,33 15,28" fill="none" stroke="{c}" stroke-width="1.35"/><polygon points="24,25 33,20 33,28 24,33" fill="{c}" fill-opacity="0.25" stroke="{c}" stroke-width="1.35"/>'),
+    ]
+    out: dict[str, str] = {}
+    for key, title, domain, desc, stack, accent, soft, badge, icon in specs:
+        badge_svg = ""
+        if badge:
+            badge_svg = (
+                f'<rect x="466" y="18" width="54" height="19" rx="9.5" fill="{soft}" stroke="{accent}" stroke-opacity="0.45" stroke-width="1"/>'
+                f'<text x="493" y="30.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{accent}">{badge}</text>'
+            )
+        out[key] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="548" height="120" viewBox="0 0 548 120" role="img" aria-label="{esc(title)} — {esc(desc)}">
+<rect x="1" y="1" width="546" height="118" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
+<rect x="1" y="22" width="3" height="76" rx="1.5" fill="{accent}" opacity="0.88"/>
+<g transform="translate(18, 12)">
+  <rect x="6" y="6" width="36" height="36" rx="10" fill="{soft}"/>
+  {icon.format(c=accent)}
+</g>
+<text x="74" y="31" font-family="{FONT_MONO}" font-size="9.5" font-weight="650" letter-spacing="1.2" fill="{accent}">{esc(domain)}</text>
+{badge_svg}
+<text x="74" y="54" font-family="{FONT_SANS}" font-size="18.5" font-weight="720" letter-spacing="-0.4" fill="{t['ink']}">{esc(title)}</text>
+<text x="74" y="76" font-family="{FONT_SANS}" font-size="12.6" fill="{t['ink_muted']}">{esc(desc)}</text>
+<text x="74" y="99" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_dim']}">{esc(stack)}</text>
+<text x="520" y="99" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="650" fill="{accent}">REPO →</text>
+</svg>'''
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 7. ISOMETRIC CONTRIBUTION SKYLINE + LANGUAGE DNA (1120 x 462)
 # ---------------------------------------------------------------------------
 def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
@@ -629,13 +849,11 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
     days = contrib.get("days", [])
     max_count = max((d.get("count", 0) for d in days), default=1) or 1
 
-    # Organize days into calendar columns (Sun=0..Sat=6)
     weeks: list[list[dict | None]] = []
     current_week: list[dict | None] = [None] * 7
     started = False
     for d in days:
         parsed = dt.date.fromisoformat(d["date"])
-        # Python weekday(): Mon=0..Sun=6 -> convert to Sun=0..Sat=6
         row = (parsed.weekday() + 1) % 7
         if started and row == 0:
             weeks.append(current_week)
@@ -646,27 +864,21 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
         weeks.append(current_week)
 
     n_cols = len(weeks)
-    # Axonometric sweeping projection vectors (guaranteed positive determinant & painter's order!)
-    # Increasing col moves right & slightly down; increasing row moves left-down toward camera.
     c_dx, c_dy = 15.8, 2.2
     r_dx, r_dy = -16.5, 9.0
-    gap = 0.78  # footprint inside cell
+    gap = 0.78
 
     def proj(col: float, row: float) -> tuple[float, float]:
         return col * c_dx + row * r_dx, col * c_dy + row * r_dy
 
-    # Compute bounding box of base corners + max tower height to center cleanly
     corners = [proj(0, 0), proj(n_cols, 0), proj(n_cols, 7), proj(0, 7)]
     min_x = min(p[0] for p in corners)
     max_x = max(p[0] for p in corners)
     min_y = min(p[1] for p in corners)
-    max_y = max(p[1] for p in corners)
 
-    # Shift to center inside x=[38..1082], leaving generous headroom AND clear margin above Language DNA (y=368)
     ox = (1120 - (max_x - min_x)) / 2 - min_x
     oy = 148 - min_y
 
-    # Pedestal base plate under the entire city
     pad = 0.45
     bp = [
         proj(-pad, -pad),
@@ -678,8 +890,6 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
     bp_drop_l = f"{ox+bp[3][0]:.1f},{oy+bp[3][1]:.1f} {ox+bp[2][0]:.1f},{oy+bp[2][1]:.1f} {ox+bp[2][0]:.1f},{oy+bp[2][1]+9:.1f} {ox+bp[3][0]:.1f},{oy+bp[3][1]+9:.1f}"
     bp_drop_r = f"{ox+bp[2][0]:.1f},{oy+bp[2][1]:.1f} {ox+bp[1][0]:.1f},{oy+bp[1][1]:.1f} {ox+bp[1][0]:.1f},{oy+bp[1][1]+9:.1f} {ox+bp[2][0]:.1f},{oy+bp[2][1]+9:.1f}"
 
-    # Month labels placed right beneath the front edge (row=7.0 -> 7.85 with subtle tick)
-    # Using exact col + 0.5 at row=7.9 so projection offset stays visually locked to each month's columns
     month_labels = []
     seen_months: set[tuple[int, int]] = set()
     for ci, wk in enumerate(weeks):
@@ -690,7 +900,6 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
         key = (pdate.year, pdate.month)
         if key not in seen_months and 0 <= ci <= n_cols - 2:
             seen_months.add(key)
-            # Align label horizontally with middle-row (row=3.5) of that month's column via subtle vertical shift below pedestal front edge
             tx, ty = proj(ci + 0.5, 7.0)
             if not month_labels or abs(ci - month_labels[-1][0]) >= 3:
                 month_labels.append((ci, ox + tx, oy + ty + 20, MONTH_NAMES[pdate.month - 1]))
@@ -700,11 +909,9 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
         for _, mx, my, lbl in month_labels
     ]
 
-    # Build towers back-to-front: col 0..n_cols-1, row 0..6
     towers = []
     peak_coords: tuple[float, float, int, str] | None = None
     margin = (1.0 - gap) / 2.0
-
     for ci, wk in enumerate(weeks):
         for ri in range(7):
             cell = wk[ri]
@@ -712,51 +919,32 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
                 continue
             lvl = int(cell.get("level", 0))
             cnt = int(cell.get("count", 0))
-
-            if cnt == 0:
-                h = 2.6
-            else:
-                h = 7.0 + (cnt / max_count) ** 0.68 * 70.0
-
+            h = 2.6 if cnt == 0 else 7.0 + (cnt / max_count) ** 0.68 * 70.0
             c0, c1 = ci + margin, ci + 1 - margin
             r0, r1 = ri + margin, ri + 1 - margin
-            # 4 base corners in screen space: back(0,0), right(1,0), front(1,1), left(0,1)
             bx0, by0 = proj(c0, r0)
             bx1, by1 = proj(c1, r0)
             bx2, by2 = proj(c1, r1)
             bx3, by3 = proj(c0, r1)
             b = [(ox + bx0, oy + by0), (ox + bx1, oy + by1), (ox + bx2, oy + by2), (ox + bx3, oy + by3)]
             u = [(x, y - h) for x, y in b]
-
-            top_c = t[f"sky_{lvl}_top"]
-            left_c = t[f"sky_{lvl}_left"]
-            right_c = t[f"sky_{lvl}_right"]
-
             top_poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in u)
-            # Front-left face connects u[3]->u[2]->b[2]->b[3]; front-right connects u[2]->u[1]->b[1]->b[2]
             left_poly = f"{u[3][0]:.1f},{u[3][1]:.1f} {u[2][0]:.1f},{u[2][1]:.1f} {b[2][0]:.1f},{b[2][1]:.1f} {b[3][0]:.1f},{b[3][1]:.1f}"
             right_poly = f"{u[2][0]:.1f},{u[2][1]:.1f} {u[1][0]:.1f},{u[1][1]:.1f} {b[1][0]:.1f},{b[1][1]:.1f} {b[2][0]:.1f},{b[2][1]:.1f}"
-
             stroke_c = t["border"] if lvl == 0 else t["bg"]
             sw = "0.35" if lvl == 0 else "0.45"
-
             towers.append(
-                f'<polygon points="{left_poly}" fill="{left_c}" stroke="{stroke_c}" stroke-width="{sw}" stroke-linejoin="round"/>'
-                f'<polygon points="{right_poly}" fill="{right_c}" stroke="{stroke_c}" stroke-width="{sw}" stroke-linejoin="round"/>'
-                f'<polygon points="{top_poly}" fill="{top_c}" stroke="{stroke_c}" stroke-width="{sw}" stroke-linejoin="round"/>'
+                f'<polygon points="{left_poly}" fill="{t[f"sky_{lvl}_left"]}" stroke="{stroke_c}" stroke-width="{sw}" stroke-linejoin="round"/>'
+                f'<polygon points="{right_poly}" fill="{t[f"sky_{lvl}_right"]}" stroke="{stroke_c}" stroke-width="{sw}" stroke-linejoin="round"/>'
+                f'<polygon points="{top_poly}" fill="{t[f"sky_{lvl}_top"]}" stroke="{stroke_c}" stroke-width="{sw}" stroke-linejoin="round"/>'
             )
-
-            # Subtle peak rooftop beacon on level-4 days
             if lvl == 4:
                 tcx = (u[0][0] + u[2][0]) / 2
                 tcy = (u[0][1] + u[2][1]) / 2
-                towers.append(
-                    f'<circle cx="{tcx:.1f}" cy="{tcy:.1f}" r="2.2" fill="#FFF3EB" class="beacon"/>'
-                )
+                towers.append(f'<circle cx="{tcx:.1f}" cy="{tcy:.1f}" r="2.2" fill="#FFF3EB" class="beacon"/>')
                 if peak_coords is None or cnt > peak_coords[2]:
                     peak_coords = (tcx, tcy, cnt, cell["date"])
 
-    # Peak day callout pin
     callout_svg = ""
     if peak_coords:
         px, py, pcnt, pdate = peak_coords
@@ -768,15 +956,14 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
         lx = px - 12 if px > 900 else px + 14
         anchor = "end" if px > 900 else "start"
         callout_svg = (
-            f'<line x1="{px:.1f}" y1="{py-2:.1f}" x2="{px:.1f}" y2="{py-24:.1f}" stroke="{t["rust"]}" stroke-width="1.1"/>'
-            f'<line x1="{px:.1f}" y1="{py-24:.1f}" x2="{lx:.1f}" y2="{py-24:.1f}" stroke="{t["rust"]}" stroke-width="1.1"/>'
-            f'<circle cx="{px:.1f}" cy="{py-24:.1f}" r="2.4" fill="{t["rust"]}"/>'
+            f'<line x1="{px:.1f}" y1="{py-2:.1f}" x2="{px:.1f}" y2="{py-24:.1f}" stroke="{t["coral"]}" stroke-width="1.1"/>'
+            f'<line x1="{px:.1f}" y1="{py-24:.1f}" x2="{lx:.1f}" y2="{py-24:.1f}" stroke="{t["coral"]}" stroke-width="1.1"/>'
+            f'<circle cx="{px:.1f}" cy="{py-24:.1f}" r="2.4" fill="{t["coral"]}"/>'
             f'<text x="{lx + (-5 if anchor == "end" else 5):.1f}" y="{py-20.5:.1f}" text-anchor="{anchor}" '
-            f'font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="{t["rust"]}">{esc(plabel)}</text>'
+            f'font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="{t["coral"]}">{esc(plabel)}</text>'
         )
 
-    # Language DNA stacked bar
-    lang_colors = [t["indigo"], t["rust"], t["amber"], t["mint"], t["ink_dim"]]
+    lang_colors = [t["indigo"], t["amber"], t["mint"], t["coral"], t["ink_dim"]]
     langs = profile.get("languages", [])
     bar_x, bar_w, bar_y, bar_h = 38.0, 1044.0, 404.0, 10.0
     seg_svg = []
@@ -786,29 +973,23 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
     for i, item in enumerate(langs):
         pct = float(item["pct"])
         col = lang_colors[i % len(lang_colors)]
-        w = max(4.0, bar_w * (pct / 100.0))
+        w = max(5.0, bar_w * (pct / 100.0))
         if i == len(langs) - 1:
-            w = max(4.0, bar_x + bar_w - cur_x)
-        seg_svg.append(
-            f'<rect x="{cur_x:.1f}" y="{bar_y:.1f}" width="{max(1.0, w - 2):.1f}" height="{bar_h:.1f}" fill="{col}"/>'
-        )
+            w = max(5.0, bar_x + bar_w - cur_x)
+        seg_svg.append(f'<rect x="{cur_x:.1f}" y="{bar_y:.1f}" width="{max(1.5, w - 2):.1f}" height="{bar_h:.1f}" fill="{col}"/>')
         cur_x += w
         leg_svg.append(
             f'<circle cx="{leg_x + 4:.1f}" cy="435" r="4" fill="{col}"/>'
             f'<text x="{leg_x + 13:.1f}" y="438.5" font-family="{FONT_MONO}" font-size="10.8" fill="{t["ink_soft"]}">'
             f'{esc(item["name"])} <tspan fill="{t["ink_dim"]}">{pct:.1f}%</tspan></text>'
         )
-        leg_x += len(item["name"]) * 6.9 + 72
+        leg_x += len(item["name"]) * 6.9 + 74
 
     span_label = format_month_span(contrib.get("range_start", ""), contrib.get("range_end", ""))
-
-    # Compact legend swatches (Less -> More)
-    heat_legend = []
-    lx0 = 968
-    heat_legend.append(f'<text x="{lx0 - 10}" y="82" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t["ink_dim"]}">LESS</text>')
+    heat_legend = [f'<text x="958" y="82" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t["ink_dim"]}">LESS</text>']
     for i in range(5):
-        heat_legend.append(f'<rect x="{lx0 + i*14}" y="73" width="10" height="10" rx="2" fill="{t[f"sky_{i}_top"]}"/>')
-    heat_legend.append(f'<text x="{lx0 + 76}" y="82" font-family="{FONT_MONO}" font-size="9.5" fill="{t["ink_dim"]}">MORE</text>')
+        heat_legend.append(f'<rect x="{968 + i*14}" y="73" width="10" height="10" rx="2" fill="{t[f"sky_{i}_top"]}"/>')
+    heat_legend.append(f'<text x="1044" y="82" font-family="{FONT_MONO}" font-size="9.5" fill="{t["ink_dim"]}">MORE</text>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="462" viewBox="0 0 1120 462" role="img" aria-labelledby="tel-title tel-desc">
 <title id="tel-title">Contribution skyline and language distribution</title>
@@ -822,38 +1003,29 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
 </defs>
 
 <rect x="1" y="1" width="1118" height="460" rx="18" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2"/>
-
-<!-- Header band -->
 <text x="38" y="34" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.5" fill="{t['mint']}">ACTIVITY SKYLINE  ·  {esc(span_label.upper())}</text>
 <text x="38" y="64" font-family="{FONT_SANS}" font-size="25" font-weight="720" letter-spacing="-0.6" fill="{t['ink']}">{stats['contributions_year']:,} <tspan font-weight="400" font-size="20" fill="{t['ink_muted']}">contributions in the last year</tspan></text>
 
-<!-- Compact top-right stat pills -->
 <g transform="translate(768, 22)">
   <rect x="0" y="0" width="96" height="36" rx="8" fill="{t['surface_2']}" stroke="{t['border']}" stroke-width="1"/>
   <text x="48" y="16" text-anchor="middle" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t['ink']}">{stats['active_days']}</text>
   <text x="48" y="29" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7" fill="{t['ink_dim']}">ACTIVE DAYS</text>
-
   <rect x="106" y="0" width="96" height="36" rx="8" fill="{t['surface_2']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="154" y="16" text-anchor="middle" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t['rust']}">{stats['peak_count']}</text>
+  <text x="154" y="16" text-anchor="middle" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t['coral']}">{stats['peak_count']}</text>
   <text x="154" y="29" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7" fill="{t['ink_dim']}">PEAK DAY</text>
-
   <rect x="212" y="0" width="102" height="36" rx="8" fill="{t['surface_2']}" stroke="{t['border']}" stroke-width="1"/>
   <text x="263" y="16" text-anchor="middle" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t['mint']}">{stats['longest_streak']}d</text>
   <text x="263" y="29" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7" fill="{t['ink_dim']}">BEST STREAK</text>
 </g>
 {''.join(heat_legend)}
 
-<!-- Isometric Pedestal -->
 <polygon points="{bp_drop_l}" fill="{t['shadow']}" opacity="0.55"/>
 <polygon points="{bp_drop_r}" fill="{t['shadow']}" opacity="0.35"/>
 <polygon points="{bp_pts}" fill="{t['surface_2']}" stroke="{t['border_hi']}" stroke-width="1"/>
-
-<!-- Real 3D Contribution Towers -->
 {''.join(towers)}
 {callout_svg}
 {''.join(month_svg)}
 
-<!-- Language DNA Footer -->
 <line x1="38" y1="378" x2="1082" y2="378" stroke="{t['border']}" stroke-width="1"/>
 <text x="38" y="395" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="{t['ink_dim']}">LANGUAGE DNA</text>
 <text x="1082" y="395" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['ink_dim']}">AUTO-REFRESHED VIA GITHUB ACTIONS</text>
@@ -864,189 +1036,15 @@ def build_telemetry_svg(profile: dict, contrib: dict, theme_name: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 4. FLAGSHIP BENTO CARDS (548 x 248 each — clickable in README)
-# ---------------------------------------------------------------------------
-def card_shell(t: dict, eyebrow: str, badge: str, title: str, sub: str, detail: str, chips: list[str], accent: str, accent_soft: str, metric: str, art_svg: str, cid: str, css: str = "") -> str:
-    chip_svg = []
-    cx = 28
-    for ch in chips:
-        cw = max(46, len(ch) * 7.1 + 18)
-        chip_svg.append(
-            f'<rect x="{cx:.1f}" y="198" width="{cw:.1f}" height="24" rx="6" fill="{t["surface_2"]}" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<text x="{cx + cw/2:.1f}" y="213.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.2" fill="{t["ink_soft"]}">{esc(ch)}</text>'
-        )
-        cx += cw + 8
-
-    bw = max(46, len(badge) * 6.8 + 16)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="548" height="248" viewBox="0 0 548 248" role="img" aria-labelledby="{cid}-t">
-<title id="{cid}-t">{esc(title)} — {esc(sub)}</title>
-<defs>
-  <clipPath id="{cid}-clip"><rect x="1" y="1" width="546" height="246" rx="16"/></clipPath>
-  <radialGradient id="{cid}-glow" cx="85%" cy="48%" r="45%">
-    <stop offset="0%" stop-color="{accent}" stop-opacity="0.18"/>
-    <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
-  </radialGradient>
-  <style>
-    {css}
-  </style>
-</defs>
-<g clip-path="url(#{cid}-clip)">
-  <rect x="0" y="0" width="548" height="248" fill="{t['surface']}"/>
-  <rect x="0" y="0" width="548" height="248" fill="url(#{cid}-glow)"/>
-  <rect x="0" y="0" width="548" height="3" fill="{accent}" opacity="0.9"/>
-
-  <!-- Top row: eyebrow + metric + pill -->
-  <text x="28" y="34" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{accent}">{esc(eyebrow)}</text>
-  <text x="{520 - bw - 10:.1f}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" fill="{t['ink_muted']}">{esc(metric)}</text>
-  <rect x="{520 - bw:.1f}" y="19" width="{bw:.1f}" height="21" rx="10.5" fill="{accent_soft}" stroke="{accent}" stroke-opacity="0.45" stroke-width="1"/>
-  <text x="{520 - bw/2:.1f}" y="33" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" fill="{accent}">{esc(badge)}</text>
-
-  <!-- Right bespoke product illustration -->
-  {art_svg}
-
-  <!-- Left typography -->
-  <text x="28" y="92" font-family="{FONT_SANS}" font-size="29" font-weight="760" letter-spacing="-0.8" fill="{t['ink']}">{esc(title)}</text>
-  <text x="28" y="122" font-family="{FONT_SANS}" font-size="14.2" font-weight="550" fill="{t['ink_soft']}">{esc(sub)}</text>
-  <text x="28" y="146" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_muted']}">{esc(detail.split('|')[0].strip())}</text>
-  <text x="28" y="164" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_muted']}">{esc(detail.split('|')[1].strip() if '|' in detail else '')}</text>
-
-  <!-- Subtle arrow indicator bottom-right -->
-  <text x="520" y="214" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{accent}">VIEW REPO →</text>
-
-  {''.join(chip_svg)}
-</g>
-<rect x="1" y="1" width="546" height="246" rx="16" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
-</svg>'''
-
-
-def build_flagship_cards(profile: dict, theme_name: str) -> dict[str, str]:
-    t = THEMES[theme_name]
-    fl = profile["flagships"]
-    out: dict[str, str] = {}
-
-    # 1. RustPDF — stacked PDF pages with animated local scan bar
-    rp = fl["rustpdf"]
-    rp_art = f'''
-    <g transform="translate(358, 66)">
-      <rect x="26" y="18" width="96" height="106" rx="8" fill="{t['surface_3']}" stroke="{t['border_hi']}" stroke-width="1" transform="rotate(-7 74 71)"/>
-      <rect x="44" y="14" width="96" height="106" rx="8" fill="{t['surface_2']}" stroke="{t['rust']}" stroke-opacity="0.45" stroke-width="1" transform="rotate(5 92 67)"/>
-      <rect x="34" y="10" width="98" height="110" rx="9" fill="{t['bg']}" stroke="{t['rust']}" stroke-width="1.5"/>
-      <polygon points="108,10 132,34 108,34" fill="{t['rust']}" fill-opacity="0.28"/>
-      <text x="48" y="34" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['rust']}">PDF</text>
-      <rect x="48" y="46" width="68" height="5" rx="2.5" fill="{t['ink_dim']}" opacity="0.5"/>
-      <rect x="48" y="58" width="52" height="5" rx="2.5" fill="{t['ink_dim']}" opacity="0.35"/>
-      <rect x="48" y="70" width="62" height="5" rx="2.5" fill="{t['ink_dim']}" opacity="0.35"/>
-      <rect x="48" y="86" width="70" height="20" rx="5" fill="{t['rust_soft']}" stroke="{t['rust']}" stroke-opacity="0.5" stroke-width="0.9"/>
-      <text x="83" y="99.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="700" fill="{t['rust']}">30 TOOLS</text>
-      <rect x="36" y="16" width="94" height="3" rx="1.5" fill="{t['rust']}" class="scan"/>
-    </g>'''
-    out["card-rustpdf"] = card_shell(
-        t, "01 · DESKTOP SUITE", rp["version"], "RustPDF",
-        "30 offline PDF tools for Win & Linux.",
-        "Reorder, merge, compress & convert|locally — zero cloud, MIT licensed.",
-        ["Rust", "egui", "lopdf"], t["rust"], t["rust_soft"],
-        f"★ {rp['stars']} · ⑂ {rp['forks']}", rp_art, "c-rp",
-        ".scan { animation: scan 3.6s ease-in-out infinite; } @keyframes scan { 0%,100% { transform: translateY(0px); opacity: 0.2; } 50% { transform: translateY(96px); opacity: 0.9; } }",
-    )
-
-    # 2. DropDock — floating Windows dock with lifted screenshot card
-    dd = fl["DeskDrop"]
-    dd_art = f'''
-    <g transform="translate(342, 74)">
-      <rect x="6" y="42" width="174" height="62" rx="14" fill="{t['surface_2']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
-      <!-- Mini cards inside dock -->
-      <rect x="18" y="54" width="32" height="38" rx="6" fill="{t['rust_soft']}" stroke="{t['rust']}" stroke-opacity="0.5" stroke-width="1"/>
-      <circle cx="34" cy="68" r="5" fill="{t['rust']}" opacity="0.7"/>
-      <rect x="24" y="79" width="20" height="3" rx="1.5" fill="{t['rust']}" opacity="0.6"/>
-
-      <g class="lift">
-        <rect x="58" y="34" width="36" height="44" rx="7" fill="{t['mint_soft']}" stroke="{t['mint']}" stroke-width="1.4"/>
-        <path d="M64 62 L72 51 L78 58 L83 52 L88 62 Z" fill="{t['mint']}" opacity="0.65"/>
-        <circle cx="84" cy="44" r="3" fill="{t['amber']}"/>
-      </g>
-
-      <rect x="102" y="54" width="32" height="38" rx="6" fill="{t['indigo_soft']}" stroke="{t['indigo']}" stroke-opacity="0.5" stroke-width="1"/>
-      <rect x="108" y="63" width="20" height="3" rx="1.5" fill="{t['indigo']}" opacity="0.7"/>
-      <rect x="108" y="70" width="14" height="3" rx="1.5" fill="{t['indigo']}" opacity="0.5"/>
-      <rect x="108" y="77" width="18" height="3" rx="1.5" fill="{t['indigo']}" opacity="0.4"/>
-
-      <rect x="142" y="54" width="26" height="38" rx="6" fill="{t['surface_3']}" stroke="{t['border_hi']}" stroke-width="1"/>
-      <rect x="148" y="63" width="14" height="20" rx="2.5" fill="none" stroke="{t['ink_dim']}" stroke-width="1.1"/>
-      <rect x="74" y="96" width="38" height="3" rx="1.5" fill="{t['mint']}" opacity="0.65"/>
-    </g>'''
-    out["card-dropdock"] = card_shell(
-        t, "02 · WINDOWS UTILITY", dd["version"], "DropDock",
-        "Floating dock for recent desktop files.",
-        "Ctrl+Shift+Space to grab screenshots,|PDFs & Excel sheets into any app.",
-        ["Rust", "Slint", "Win32"], t["mint"], t["mint_soft"],
-        "Win 10 / 11", dd_art, "c-dd",
-        ".lift { animation: lift 3.4s ease-in-out infinite; } @keyframes lift { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }",
-    )
-
-    # 3. Saras AI — lecture timeline + checkpoint nodes + revision loop
-    sa = fl["sarasai"]
-    sa_art = f'''
-    <g transform="translate(348, 72)">
-      <rect x="8" y="8" width="160" height="106" rx="11" fill="{t['bg']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
-      <!-- Lecture frame -->
-      <rect x="18" y="18" width="140" height="58" rx="7" fill="{t['indigo_soft']}" stroke="{t['indigo']}" stroke-opacity="0.4" stroke-width="1"/>
-      <polygon points="82,37 82,57 100,47" fill="{t['indigo']}"/>
-      <!-- Scrub track + checkpoint dots -->
-      <line x1="22" y1="90" x2="154" y2="90" stroke="{t['border_hi']}" stroke-width="3" stroke-linecap="round"/>
-      <line x1="22" y1="90" x2="108" y2="90" stroke="{t['indigo']}" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="52" cy="90" r="4.5" fill="{t['mint']}"/>
-      <circle cx="88" cy="90" r="4.5" fill="{t['rust']}" class="dotpulse"/>
-      <circle cx="128" cy="90" r="4" fill="{t['surface_3']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
-      <text x="22" y="106" font-family="{FONT_MONO}" font-size="8.4" fill="{t['ink_dim']}">34 CH · 68 QUIZZES</text>
-    </g>'''
-    out["card-saras"] = card_shell(
-        t, "03 · ACTIVE LEARNING", "LIVE", "Saras AI",
-        "Video lectures → active revision.",
-        "Turns missed quiz checkpoints into|cited, scheduled study tasks.",
-        ["Next.js", "TypeScript", "Prisma"], t["indigo"], t["indigo_soft"],
-        "10 Lectures", sa_art, "c-sa",
-        ".dotpulse { animation: dp 2.2s ease-in-out infinite; } @keyframes dp { 0%,100% { r: 4.5; opacity: 1; } 50% { r: 6.2; opacity: 0.55; } }",
-    )
-
-    # 4. Optima AI — code diff + benchmark acceleration bar
-    op = fl["SML-Code-Optimiser"]
-    op_art = f'''
-    <g transform="translate(348, 72)">
-      <rect x="8" y="8" width="160" height="106" rx="11" fill="{t['bg']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
-      <!-- Before lines -->
-      <rect x="20" y="22" width="110" height="5" rx="2.5" fill="{t['rust']}" opacity="0.55"/>
-      <rect x="20" y="33" width="132" height="5" rx="2.5" fill="{t['rust']}" opacity="0.4"/>
-      <rect x="20" y="44" width="88" height="5" rx="2.5" fill="{t['rust']}" opacity="0.32"/>
-      <!-- Divider -->
-      <line x1="20" y1="59" x2="156" y2="59" stroke="{t['border']}" stroke-width="1" stroke-dasharray="3 3"/>
-      <!-- After optimized lines -->
-      <rect x="20" y="69" width="76" height="5" rx="2.5" fill="{t['mint']}" opacity="0.9"/>
-      <rect x="20" y="80" width="52" height="5" rx="2.5" fill="{t['mint']}" opacity="0.72"/>
-      <!-- Animated progress benchmark bar -->
-      <rect x="20" y="96" width="136" height="7" rx="3.5" fill="{t['surface_2']}"/>
-      <rect x="20" y="96" width="96" height="7" rx="3.5" fill="{t['amber']}" class="bench"/>
-    </g>'''
-    out["card-optima"] = card_shell(
-        t, "04 · CODE OPTIMIZER", "LIVE", "Optima AI",
-        "Autonomous code refactoring engine.",
-        "Sandboxed checks, benchmarking &|micropayment flow via Algorand.",
-        ["Next.js", "Python", "Piston"], t["amber"], t["amber_soft"],
-        f"⑂ {op['forks']} forks", op_art, "c-op",
-        ".bench { animation: bench 3.2s ease-in-out infinite; } @keyframes bench { 0%,100% { width: 58px; } 50% { width: 122px; } }",
-    )
-    return out
-
-
-# ---------------------------------------------------------------------------
-# 5. TOOLKIT BLUEPRINT (1120 x 176)
+# 8. TOOLKIT BLUEPRINT (1120 x 176)
 # ---------------------------------------------------------------------------
 def build_stack_svg(theme_name: str) -> str:
     t = THEMES[theme_name]
     cols = [
-        ("LANGUAGES", t["rust"], ["TypeScript", "Rust", "Python", "JavaScript", "C++", "GDScript", "SQL"]),
-        ("INTERFACE & 3D", t["mint"], ["React 19", "Next.js", "Tailwind CSS", "egui", "Slint", "Three.js", "Godot 4"]),
-        ("SYSTEMS & AI", t["indigo"], ["Win32 API", "FastAPI", "Node.js", "Prisma", "LLM / RAG", "NumPy / SciPy"]),
-        ("DATA & SHIP", t["amber"], ["PostgreSQL", "SQLite", "Supabase", "Firebase", "Docker", "GitHub Actions"]),
+        ("LANGUAGES", t["coral"], ["TypeScript", "Python", "JavaScript", "C++", "GDScript", "SQL", "HTML / CSS"]),
+        ("FRONTEND & 3D", t["mint"], ["React 19", "Next.js", "Vite", "Tailwind CSS", "Three.js", "Godot 4", "GSAP"]),
+        ("BACKEND & AI", t["indigo"], ["Node.js", "Express", "NestJS", "FastAPI", "Prisma", "Streamlit", "RAG / LLMs"]),
+        ("DATA & CLOUD", t["amber"], ["PostgreSQL", "SQLite", "Supabase", "Firebase", "Docker", "Vercel", "Git"]),
     ]
     col_svg = []
     for idx, (heading, col, items) in enumerate(cols):
@@ -1057,17 +1055,16 @@ def build_stack_svg(theme_name: str) -> str:
             f'<circle cx="{x0 + 30}" cy="34" r="3" fill="{col}"/>'
             f'<text x="{x0 + 40}" y="38" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.4" fill="{col}">{esc(heading)}</text>'
         )
-        # Flow tags in two crisp rows inside 240px width
         tx = x0 + 26
         ty = 58
         for item in items:
-            tw = max(48, len(item) * 6.8 + 16)
+            tw = max(46, len(item) * 6.8 + 15)
             if tx + tw > x0 + 262:
                 tx = x0 + 26
                 ty += 31
             col_svg.append(
                 f'<rect x="{tx:.1f}" y="{ty}" width="{tw:.1f}" height="24" rx="6" fill="{t["surface_2"]}" stroke="{t["border"]}" stroke-width="0.9"/>'
-                f'<text x="{tx + tw/2:.1f}" y="{ty + 15.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.2" fill="{t["ink_soft"]}">{esc(item)}</text>'
+                f'<text x="{tx + tw/2:.1f}" y="{ty + 15.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.1" fill="{t["ink_soft"]}">{esc(item)}</text>'
             )
             tx += tw + 7
 
@@ -1079,7 +1076,7 @@ def build_stack_svg(theme_name: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 6. SELF-HOSTED ACTION PILL BUTTONS (172 x 42)
+# 9. CONNECT PILL BUTTONS (168 x 42)
 # ---------------------------------------------------------------------------
 def build_buttons(theme_name: str) -> dict[str, str]:
     t = THEMES[theme_name]
@@ -1091,41 +1088,36 @@ def build_buttons(theme_name: str) -> dict[str, str]:
                          '<circle cx="8" cy="8.3" r="1.2" fill="{c}"/>'
                          '<line x1="8" y1="11.2" x2="8" y2="16.8" stroke="{c}" stroke-width="1.8" stroke-linecap="round"/>'
                          '<path d="M12 16.8v-5.6m0 2c0-1.6 1.3-2.4 2.5-2.4 1.3 0 2.3.8 2.3 2.6v3.4" fill="none" stroke="{c}" stroke-width="1.8" stroke-linecap="round"/>'),
-        "btn-email": ("EMAIL", t["rust"],
+        "btn-email": ("EMAIL", t["coral"],
                       '<rect x="2.8" y="5.2" width="18.4" height="13.6" rx="2.5" fill="none" stroke="{c}" stroke-width="1.8"/>'
                       '<path d="M3.5 6.8l8.5 6.4 8.5-6.4" fill="none" stroke="{c}" stroke-width="1.8" stroke-linejoin="round"/>'),
         "btn-repos": ("ALL REPOS", t["mint"],
                       '<path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h11.5v15H7a2.5 2.5 0 0 0-2.5 2.5z" fill="none" stroke="{c}" stroke-width="1.7" stroke-linejoin="round"/>'
                       '<path d="M4.5 20.5V5.5M7 18h11.5v3H7a2.5 2.5 0 0 1-2.5-2.5z" fill="none" stroke="{c}" stroke-width="1.7" stroke-linejoin="round"/>'),
     }
-    res: dict[str, str] = {}
-    for key, (label, accent, icon) in specs.items():
-        res[key] = f'''<svg xmlns="http://www.w3.org/2000/svg" width="168" height="42" viewBox="0 0 168 42" role="img" aria-label="{label}">
+    return {
+        key: f'''<svg xmlns="http://www.w3.org/2000/svg" width="168" height="42" viewBox="0 0 168 42" role="img" aria-label="{label}">
 <rect x="1" y="1" width="166" height="40" rx="10" fill="{t['surface']}" stroke="{t['border_hi']}" stroke-width="1.2"/>
 <g transform="translate(26, 9)">{icon.format(c=accent)}</g>
 <text x="58" y="25.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="{t['ink']}">{label}</text>
 </svg>'''
-    return res
+        for key, (label, accent, icon) in specs.items()
+    }
 
 
 # ---------------------------------------------------------------------------
-# 7. FOOTER HORIZON (1120 x 114)
+# 10. FOOTER HORIZON (1120 x 114)
 # ---------------------------------------------------------------------------
 def build_footer_svg(profile: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
     waves = []
-    specs = [
+    for base_y, amp, col, op, sw, cls in [
         (78, 8, t["mint"], 0.30, 1.3, "w1"),
-        (86, 10, t["rust"], 0.25, 1.1, "w2"),
+        (86, 10, t["coral"], 0.25, 1.1, "w2"),
         (94, 6, t["indigo"], 0.24, 1.0, "w3"),
-    ]
-    for base_y, amp, col, op, sw, cls in specs:
-        pts = []
-        for x in range(0, 1281, 40):
-            y = base_y + math.sin(x / 160.0 * math.pi) * amp
-            pts.append(f"{x},{y:.1f}")
-        d = "M " + " L ".join(pts)
-        waves.append(f'<path class="{cls}" d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" opacity="{op}"/>')
+    ]:
+        pts = [f"{x},{base_y + math.sin(x / 160.0 * math.pi) * amp:.1f}" for x in range(0, 1281, 40)]
+        waves.append(f'<path class="{cls}" d="M {" L ".join(pts)}" fill="none" stroke="{col}" stroke-width="{sw}" opacity="{op}"/>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="114" viewBox="0 0 1120 114" role="img" aria-labelledby="ft-t">
 <title id="ft-t">Profile footer</title>
@@ -1141,7 +1133,7 @@ def build_footer_svg(profile: dict, theme_name: str) -> str:
 <g clip-path="url(#ft-clip)">
   <rect x="0" y="0" width="1120" height="114" fill="{t['surface']}"/>
   {''.join(waves)}
-  <text x="560" y="45" text-anchor="middle" font-family="{FONT_SANS}" font-size="16" font-weight="600" letter-spacing="-0.2" fill="{t['ink']}">Built to run locally. Engineered to explain itself.</text>
+  <text x="560" y="45" text-anchor="middle" font-family="{FONT_SANS}" font-size="16" font-weight="600" letter-spacing="-0.2" fill="{t['ink']}">Build useful software. Keep it clear and explainable.</text>
   <text x="560" y="68" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.2" letter-spacing="1.2" fill="{t['ink_muted']}">{esc(profile['name'].upper())}  ·  PUNE, INDIA  ·  UPDATED {esc(profile['updated_at'])}</text>
 </g>
 <rect x="1" y="1" width="1118" height="112" rx="16" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
@@ -1149,13 +1141,12 @@ def build_footer_svg(profile: dict, theme_name: str) -> str:
 
 
 def write_svg(filename: str, content: str) -> None:
-    path = ASSETS_DIR / filename
-    path.write_text(content.strip() + "\n", encoding="utf-8")
+    (ASSETS_DIR / filename).write_text(content.strip() + "\n", encoding="utf-8")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate dual-theme GitHub profile SVGs.")
-    parser.add_argument("--fetch", action="store_true", help="Fetch live data from GitHub before rendering.")
+    parser.add_argument("--fetch", action="store_true", help="Refresh live GitHub telemetry first.")
     args = parser.parse_args()
 
     profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
@@ -1167,30 +1158,38 @@ def main() -> int:
         CONTRIB_PATH.write_text(json.dumps(contrib, indent=2) + "\n", encoding="utf-8")
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    generated: list[str] = []
+    expected: set[str] = set()
     for theme_name in ("dark", "light"):
-        write_svg(f"hero-{theme_name}.svg", build_hero_svg(profile, theme_name))
-        write_svg(f"terminal-{theme_name}.svg", build_terminal_svg(profile, theme_name))
-        write_svg(f"telemetry-{theme_name}.svg", build_telemetry_svg(profile, contrib, theme_name))
-        write_svg(f"stack-{theme_name}.svg", build_stack_svg(theme_name))
-        write_svg(f"footer-{theme_name}.svg", build_footer_svg(profile, theme_name))
-        generated.extend([
-            f"hero-{theme_name}.svg",
-            f"terminal-{theme_name}.svg",
-            f"telemetry-{theme_name}.svg",
-            f"stack-{theme_name}.svg",
-            f"footer-{theme_name}.svg",
-        ])
-        for cid, svg in build_flagship_cards(profile, theme_name).items():
-            fn = f"{cid}-{theme_name}.svg"
-            write_svg(fn, svg)
-            generated.append(fn)
-        for bid, svg in build_buttons(theme_name).items():
-            fn = f"{bid}-{theme_name}.svg"
-            write_svg(fn, svg)
-            generated.append(fn)
+        bundles: dict[str, str] = {
+            f"hero-{theme_name}.svg": build_hero_svg(profile, theme_name),
+            f"terminal-{theme_name}.svg": build_terminal_svg(profile, theme_name),
+            f"telemetry-{theme_name}.svg": build_telemetry_svg(profile, contrib, theme_name),
+            f"stack-{theme_name}.svg": build_stack_svg(theme_name),
+            f"footer-{theme_name}.svg": build_footer_svg(profile, theme_name),
+        }
+        for group in (
+            build_nav_pills(theme_name),
+            build_section_headers(theme_name),
+            build_flagship_cards(profile, theme_name),
+            build_card_actions(theme_name),
+            build_more_cards(theme_name),
+            build_buttons(theme_name),
+        ):
+            for k, v in group.items():
+                bundles[f"{k}-{theme_name}.svg"] = v
 
-    print(f"Generated {len(generated)} SVGs in {ASSETS_DIR}")
+        for fn, svg in bundles.items():
+            write_svg(fn, svg)
+            expected.add(fn)
+
+    # Remove stale SVGs not in the current design set
+    removed = 0
+    for existing in ASSETS_DIR.glob("*.svg"):
+        if existing.name not in expected:
+            existing.unlink()
+            removed += 1
+
+    print(f"Generated {len(expected)} SVGs in {ASSETS_DIR} (removed {removed} stale)")
     return 0
 
 

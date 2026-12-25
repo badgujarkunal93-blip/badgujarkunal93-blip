@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="42" viewBox="0 0 1120 42" role="img" aria-label="TOOLKIT BLUEPRINT">
+<rect x="0" y="15" width="3" height="14" rx="1.5" fill="#B45309"/>
+<text x="14" y="26" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#B45309">04</text>
+<text x="38" y="26" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#161B1D">TOOLKIT BLUEPRINT</text>
+<line x1="243" y1="22" x2="1009.0" y2="22" stroke="#DDD4C6" stroke-width="1"/>
+<text x="1116" y="26" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" letter-spacing="0.9" fill="#818B8C">CORE STACK</text>
+</svg>

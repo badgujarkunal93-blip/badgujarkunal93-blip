@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="240" viewBox="0 0 548 240" role="img" aria-labelledby="c-lo-t">
+<title id="c-lo-t">Locentra — Indoor positioning simulation platform.</title>
+<defs>
+  <clipPath id="c-lo-clip"><rect x="1" y="1" width="546" height="238" rx="16"/></clipPath>
+  <radialGradient id="c-lo-glow" cx="85%" cy="48%" r="45%">
+    <stop offset="0%" stop-color="#0F766E" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+  </radialGradient>
+  <style>.ring { transform-origin: 92px 58px; animation: ringPulse 2.8s ease-in-out infinite; } @keyframes ringPulse { 0%,100% { transform: scale(0.88); opacity: 0.7; } 50% { transform: scale(1.18); opacity: 0.2; } } .target { animation: tPulse 2.2s ease-in-out infinite; } @keyframes tPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }</style>
+</defs>
+<g clip-path="url(#c-lo-clip)">
+  <rect x="0" y="0" width="548" height="240" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="548" height="240" fill="url(#c-lo-glow)"/>
+  <rect x="0" y="0" width="548" height="3" fill="#0F766E" opacity="0.9"/>
+
+  <text x="28" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#0F766E">03 · SPATIAL RESEARCH</text>
+  <text x="464.0" y="34" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" font-weight="600" fill="#596567">2D / 3D Lab</text>
+  <rect x="474.0" y="19" width="46.0" height="21" rx="10.5" fill="#E2F2F0" stroke="#0F766E" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="497.0" y="33" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.6" font-weight="700" fill="#0F766E">LIVE</text>
+
+  
+    <g transform="translate(348, 68)">
+      <rect x="8" y="8" width="160" height="104" rx="11" fill="#F8F5EF" stroke="#C5B9A6" stroke-width="1.2"/>
+      <path d="M40 18 V102 M72 18 V102 M104 18 V102 M136 18 V102 M18 40 H158 M18 66 H158 M18 92 H158" stroke="#EAE3D7" stroke-width="1"/>
+      <circle cx="92" cy="58" r="18" fill="none" stroke="#0F766E" stroke-opacity="0.45" stroke-width="1.1" class="ring"/>
+      <circle cx="92" cy="58" r="34" fill="none" stroke="#0F766E" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="34" y1="30" x2="92" y2="58" stroke="#0F766E" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.6"/>
+      <line x1="142" y1="34" x2="92" y2="58" stroke="#4338CA" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.6"/>
+      <line x1="48" y1="90" x2="92" y2="58" stroke="#C2410C" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.6"/>
+      <circle cx="34" cy="30" r="3.5" fill="#0F766E"/>
+      <circle cx="142" cy="34" r="3.5" fill="#4338CA"/>
+      <circle cx="48" cy="90" r="3.5" fill="#C2410C"/>
+      <circle cx="92" cy="58" r="4.5" fill="#0F766E" class="target"/>
+      <circle cx="92" cy="58" r="2" fill="#F8F5EF"/>
+    </g>
+
+  <text x="28" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="760" letter-spacing="-0.8" fill="#161B1D">Locentra</text>
+  <text x="28" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="550" fill="#364143">Indoor positioning simulation platform.</text>
+  <text x="28" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#596567">Evaluates localization solvers under</text>
+  <text x="28" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#596567">noise, multipath &amp; obstacles.</text>
+  <text x="520" y="208" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.6" font-weight="600" fill="#0F766E">OPEN →</text>
+  <rect x="28.0" y="192" width="74.8" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="65.4" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">Three.js</text><rect x="110.8" y="192" width="67.7" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="144.6" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">FastAPI</text><rect x="186.5" y="192" width="53.5" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="213.2" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">SciPy</text>
+</g>
+<rect x="1" y="1" width="546" height="238" rx="16" fill="none" stroke="#DDD4C6" stroke-width="1.2"/>
+</svg>

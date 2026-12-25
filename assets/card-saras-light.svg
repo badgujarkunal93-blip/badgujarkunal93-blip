@@ -1,52 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="548" height="248" viewBox="0 0 548 248" role="img" aria-labelledby="c-sa-t">
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="240" viewBox="0 0 548 240" role="img" aria-labelledby="c-sa-t">
 <title id="c-sa-t">Saras AI — Video lectures → active revision.</title>
 <defs>
-  <clipPath id="c-sa-clip"><rect x="1" y="1" width="546" height="246" rx="16"/></clipPath>
+  <clipPath id="c-sa-clip"><rect x="1" y="1" width="546" height="238" rx="16"/></clipPath>
   <radialGradient id="c-sa-glow" cx="85%" cy="48%" r="45%">
     <stop offset="0%" stop-color="#4338CA" stop-opacity="0.18"/>
     <stop offset="100%" stop-color="#4338CA" stop-opacity="0"/>
   </radialGradient>
-  <style>
-    .dotpulse { animation: dp 2.2s ease-in-out infinite; } @keyframes dp { 0%,100% { r: 4.5; opacity: 1; } 50% { r: 6.2; opacity: 0.55; } }
-  </style>
+  <style>.dotpulse { animation: dp 2.2s ease-in-out infinite; } @keyframes dp { 0%,100% { r: 4.5; opacity: 1; } 50% { r: 6.2; opacity: 0.55; } }</style>
 </defs>
 <g clip-path="url(#c-sa-clip)">
-  <rect x="0" y="0" width="548" height="248" fill="#FFFFFF"/>
-  <rect x="0" y="0" width="548" height="248" fill="url(#c-sa-glow)"/>
+  <rect x="0" y="0" width="548" height="240" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="548" height="240" fill="url(#c-sa-glow)"/>
   <rect x="0" y="0" width="548" height="3" fill="#4338CA" opacity="0.9"/>
 
-  <!-- Top row: eyebrow + metric + pill -->
-  <text x="28" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#4338CA">03 · ACTIVE LEARNING</text>
-  <text x="464.0" y="34" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.5" font-weight="600" fill="#596567">10 Lectures</text>
+  <text x="28" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#4338CA">01 · ACTIVE LEARNING</text>
+  <text x="464.0" y="34" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" font-weight="600" fill="#596567">34 ch · 68 quizzes</text>
   <rect x="474.0" y="19" width="46.0" height="21" rx="10.5" fill="#E7E8FB" stroke="#4338CA" stroke-opacity="0.45" stroke-width="1"/>
-  <text x="497.0" y="33" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.8" font-weight="700" fill="#4338CA">LIVE</text>
+  <text x="497.0" y="33" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.6" font-weight="700" fill="#4338CA">LIVE</text>
 
-  <!-- Right bespoke product illustration -->
   
-    <g transform="translate(348, 72)">
-      <rect x="8" y="8" width="160" height="106" rx="11" fill="#F8F5EF" stroke="#C5B9A6" stroke-width="1.2"/>
-      <!-- Lecture frame -->
-      <rect x="18" y="18" width="140" height="58" rx="7" fill="#E7E8FB" stroke="#4338CA" stroke-opacity="0.4" stroke-width="1"/>
-      <polygon points="82,37 82,57 100,47" fill="#4338CA"/>
-      <!-- Scrub track + checkpoint dots -->
-      <line x1="22" y1="90" x2="154" y2="90" stroke="#C5B9A6" stroke-width="3" stroke-linecap="round"/>
-      <line x1="22" y1="90" x2="108" y2="90" stroke="#4338CA" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="52" cy="90" r="4.5" fill="#0F766E"/>
-      <circle cx="88" cy="90" r="4.5" fill="#C2410C" class="dotpulse"/>
-      <circle cx="128" cy="90" r="4" fill="#E9E2D6" stroke="#C5B9A6" stroke-width="1.2"/>
-      <text x="22" y="106" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="8.4" fill="#818B8C">34 CH · 68 QUIZZES</text>
+    <g transform="translate(348, 68)">
+      <rect x="8" y="8" width="160" height="104" rx="11" fill="#F8F5EF" stroke="#C5B9A6" stroke-width="1.2"/>
+      <rect x="18" y="18" width="140" height="56" rx="7" fill="#E7E8FB" stroke="#4338CA" stroke-opacity="0.4" stroke-width="1"/>
+      <polygon points="82,36 82,56 100,46" fill="#4338CA"/>
+      <line x1="22" y1="88" x2="154" y2="88" stroke="#C5B9A6" stroke-width="3" stroke-linecap="round"/>
+      <line x1="22" y1="88" x2="108" y2="88" stroke="#4338CA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="52" cy="88" r="4.5" fill="#0F766E"/>
+      <circle cx="88" cy="88" r="4.5" fill="#C2410C" class="dotpulse"/>
+      <circle cx="128" cy="88" r="4" fill="#E9E2D6" stroke="#C5B9A6" stroke-width="1.2"/>
+      <text x="22" y="104" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="8.4" fill="#818B8C">34 CH · 68 QUIZZES</text>
     </g>
 
-  <!-- Left typography -->
-  <text x="28" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="760" letter-spacing="-0.8" fill="#161B1D">Saras AI</text>
-  <text x="28" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14.2" font-weight="550" fill="#364143">Video lectures → active revision.</text>
-  <text x="28" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#596567">Turns missed quiz checkpoints into</text>
-  <text x="28" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#596567">cited, scheduled study tasks.</text>
-
-  <!-- Subtle arrow indicator bottom-right -->
-  <text x="520" y="214" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#4338CA">VIEW REPO →</text>
-
-  <rect x="28.0" y="198" width="67.7" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="61.8" y="213.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">Next.js</text><rect x="103.7" y="198" width="89.0" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="148.2" y="213.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">TypeScript</text><rect x="200.7" y="198" width="60.6" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="231.0" y="213.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">Prisma</text>
+  <text x="28" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="760" letter-spacing="-0.8" fill="#161B1D">Saras AI</text>
+  <text x="28" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="550" fill="#364143">Video lectures → active revision.</text>
+  <text x="28" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#596567">Turns missed quiz checkpoints into</text>
+  <text x="28" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#596567">cited, scheduled study tasks.</text>
+  <text x="520" y="208" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.6" font-weight="600" fill="#4338CA">OPEN →</text>
+  <rect x="28.0" y="192" width="67.7" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="61.8" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">Next.js</text><rect x="103.7" y="192" width="89.0" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="148.2" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">TypeScript</text><rect x="200.7" y="192" width="60.6" height="24" rx="6" fill="#F2EDE4" stroke="#DDD4C6" stroke-width="1"/><text x="231.0" y="207.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="10.2" fill="#364143">Prisma</text>
 </g>
-<rect x="1" y="1" width="546" height="246" rx="16" fill="none" stroke="#DDD4C6" stroke-width="1.2"/>
+<rect x="1" y="1" width="546" height="238" rx="16" fill="none" stroke="#DDD4C6" stroke-width="1.2"/>
 </svg>
