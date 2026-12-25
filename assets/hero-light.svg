@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">Kunal Badgujar — Systems and Applied AI Builder</title>
+<desc id="hero-desc">Architectural hero banner for Kunal Badgujar, B.Tech CSE AI and ML student at MIT AOE Pune and Open-Source and AI Development Intern at Vicharanashala, IIT Ropar.</desc>
+<defs>
+  <clipPath id="hero-clip"><rect x="1" y="1" width="1118" height="388" rx="18"/></clipPath>
+  <radialGradient id="glow-mint" cx="78%" cy="46%" r="36%">
+    <stop offset="0%" stop-color="#0F766E" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glow-rust" cx="84%" cy="76%" r="28%">
+    <stop offset="0%" stop-color="#C2410C" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#C2410C" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#C2410C"/>
+    <stop offset="50%" stop-color="#0F766E"/>
+    <stop offset="100%" stop-color="#4338CA" stop-opacity="0.25"/>
+  </linearGradient>
+  <filter id="hero-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0" in="n" result="g"/><feComponentTransfer in="g"><feFuncA type="linear" slope="0.025"/></feComponentTransfer></filter>
+  <style>
+    .pulse { animation: pulse 2.6s ease-in-out infinite; }
+    .float-a { animation: floatA 6.4s ease-in-out infinite; }
+    .float-b { animation: floatB 6.4s ease-in-out infinite; }
+    .float-c { animation: floatC 6.4s ease-in-out infinite; }
+    .trace { stroke-dasharray: 7 11; animation: dash 3.2s linear infinite; }
+    .trace-slow { stroke-dasharray: 4 10; animation: dash 5s linear infinite; }
+    .orbit { animation: spinPulse 14s ease-in-out infinite; transform-origin: 876px 214px; }
+    .role-item { opacity: 0; animation: roleCycle 12s ease-in-out infinite; }
+    .r0 { animation-delay: 0s; opacity: 1; }
+    .r1 { animation-delay: 3s; }
+    .r2 { animation-delay: 6s; }
+    .r3 { animation-delay: 9s; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes floatA { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes floatB { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes floatC { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+    @keyframes dash { to { stroke-dashoffset: -36; } }
+    @keyframes spinPulse { 0%,100% { opacity: 0.45; } 50% { opacity: 0.85; } }
+    @keyframes roleCycle {
+      0%, 20% { opacity: 1; transform: translateY(0px); }
+      24%, 95% { opacity: 0; transform: translateY(-5px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+  </style>
+</defs>
+
+<g clip-path="url(#hero-clip)">
+  <!-- Base canvas & atmospheric lighting -->
+  <rect x="0" y="0" width="1120" height="390" fill="#F8F5EF"/>
+  <g opacity="0.55"><line x1="56" y1="44" x2="56" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="112" y1="44" x2="112" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="168" y1="44" x2="168" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="224" y1="44" x2="224" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="280" y1="44" x2="280" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="336" y1="44" x2="336" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="392" y1="44" x2="392" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="448" y1="44" x2="448" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="504" y1="44" x2="504" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="560" y1="44" x2="560" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="616" y1="44" x2="616" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="672" y1="44" x2="672" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="728" y1="44" x2="728" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="784" y1="44" x2="784" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="840" y1="44" x2="840" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="896" y1="44" x2="896" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="952" y1="44" x2="952" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="1008" y1="44" x2="1008" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="1064" y1="44" x2="1064" y2="390" stroke="#EAE3D7" stroke-width="1"/><line x1="0" y1="88" x2="1120" y2="88" stroke="#EAE3D7" stroke-width="1"/><line x1="0" y1="132" x2="1120" y2="132" stroke="#EAE3D7" stroke-width="1"/><line x1="0" y1="176" x2="1120" y2="176" stroke="#EAE3D7" stroke-width="1"/><line x1="0" y1="220" x2="1120" y2="220" stroke="#EAE3D7" stroke-width="1"/><line x1="0" y1="264" x2="1120" y2="264" stroke="#EAE3D7" stroke-width="1"/><line x1="0" y1="308" x2="1120" y2="308" stroke="#EAE3D7" stroke-width="1"/><line x1="0" y1="352" x2="1120" y2="352" stroke="#EAE3D7" stroke-width="1"/></g>
+  <rect x="0" y="0" width="1120" height="390" fill="url(#glow-mint)"/>
+  <rect x="0" y="0" width="1120" height="390" fill="url(#glow-rust)"/>
+
+  <!-- Subtle top spectrum bar -->
+  <rect x="0" y="0" width="1120" height="2.5" fill="url(#accent-line)"/>
+
+  <!-- Header telemetry bar -->
+  <rect x="0" y="2.5" width="1120" height="41.5" fill="#FFFFFF" fill-opacity="0.72"/>
+  <line x1="0" y1="44" x2="1120" y2="44" stroke="#DDD4C6" stroke-width="1"/>
+  <circle cx="52" cy="24" r="4" fill="#0F766E" class="pulse"/>
+  <circle cx="52" cy="24" r="8" fill="#0F766E" opacity="0.16" class="pulse"/>
+  <text x="68" y="28" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#596567">PUNE, IN  ·  18.67° N, 73.89° E</text>
+  <text x="1068" y="28" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="500" letter-spacing="0.8" fill="#596567">MIT AOE '29  ·  <tspan fill="#0F766E">IIT ROPAR INTERN</tspan></text>
+
+  <!-- Vertical subtle split line -->
+  <line x1="658" y1="44" x2="658" y2="390" stroke="#DDD4C6" stroke-width="1" stroke-dasharray="3 5" opacity="0.8"/>
+
+  <!-- Left column identity -->
+  <rect x="52" y="88" width="16" height="2" rx="1" fill="#C2410C"/>
+  <text x="76" y="93" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.8" fill="#C2410C">SYSTEMS &amp; APPLIED AI BUILDER</text>
+
+  <text x="50" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="750" letter-spacing="-2.1" fill="#161B1D">Kunal Badgujar</text>
+
+  <text x="52" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="-0.2" fill="#364143">Systems that stay local. AI that shows its work.</text>
+
+  <!-- Role cycling capsule -->
+  <rect x="52" y="232" width="328" height="38" rx="19" fill="#F2EDE4" stroke="#C5B9A6" stroke-width="1"/>
+  <g class="role-item r0"><text x="74" y="256" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#C2410C">01</text><text x="100" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="550" fill="#364143">Native Desktop Tools in Rust</text></g><g class="role-item r1"><text x="74" y="256" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0F766E">02</text><text x="100" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="550" fill="#364143">Active-Learning &amp; Grounded AI</text></g><g class="role-item r2"><text x="74" y="256" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#4338CA">03</text><text x="100" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="550" fill="#364143">Interactive 3D &amp; Simulation</text></g><g class="role-item r3"><text x="74" y="256" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#B45309">04</text><text x="100" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="550" fill="#364143">Full-Stack Product Engineering</text></g>
+
+  <!-- Subtle divider above telemetry -->
+  <line x1="52" y1="304" x2="616" y2="304" stroke="#DDD4C6" stroke-width="1"/>
+  <g transform="translate(52, 322)"><text x="0" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6" fill="#161B1D">94</text><circle cx="3" cy="36" r="2.6" fill="#C2410C"/><text x="11" y="39.5" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#596567">STARS EARNED</text></g><g transform="translate(198, 322)"><text x="0" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6" fill="#161B1D">37</text><circle cx="3" cy="36" r="2.6" fill="#0F766E"/><text x="11" y="39.5" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#596567">ORIGINAL REPOS</text></g><g transform="translate(344, 322)"><text x="0" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6" fill="#161B1D">507</text><circle cx="3" cy="36" r="2.6" fill="#4338CA"/><text x="11" y="39.5" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#596567">CONTRIBUTIONS / YR</text></g><g transform="translate(490, 322)"><text x="0" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6" fill="#161B1D">13</text><circle cx="3" cy="36" r="2.6" fill="#596567"/><text x="11" y="39.5" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#596567">FORKS RECEIVED</text></g>
+
+  <!-- Right architectural isometric stack -->
+  <!-- Subtle drafting crosshair & elliptical orbit -->
+  <g class="orbit">
+    <ellipse cx="876" cy="222" rx="184" ry="118" fill="none" stroke="#C5B9A6" stroke-width="1" stroke-dasharray="4 7"/>
+    <ellipse cx="876" cy="222" rx="142" ry="86" fill="none" stroke="#DDD4C6" stroke-width="1"/>
+  </g>
+  <!-- Corner registration ticks -->
+  <path d="M686 74 h14 M686 74 v14 M1066 74 h-14 M1066 74 v14 M686 364 h14 M686 364 v-14 M1066 364 h-14 M1066 364 v-14" fill="none" stroke="#818B8C" stroke-width="1.2" opacity="0.6"/>
+  <text x="700" y="88" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.5" letter-spacing="1" fill="#818B8C">ARCH_MAP // 2026</text>
+  <text x="1052" y="360" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9.5" letter-spacing="1" fill="#818B8C">LOCAL_FIRST : TRUE</text>
+
+  <!-- Floor shadow -->
+  <polygon points="876,246 986,296 876,340 766,296" fill="#D8CFC0" opacity="0.28"/>
+
+  <!-- Vertical data bus lines behind planes -->
+  <line x1="876" y1="100" x2="876" y2="306" stroke="#0F766E" stroke-width="1.2" opacity="0.28"/>
+  <line x1="816" y1="134" x2="816" y2="286" stroke="#4338CA" stroke-width="1.1" class="trace-slow" opacity="0.5"/>
+  <line x1="936" y1="134" x2="936" y2="286" stroke="#C2410C" stroke-width="1.1" class="trace" opacity="0.65"/>
+
+  <!-- Bottom plane: 01 Systems / Rust -->
+  <g class="float-a">
+    <polygon points="760.0,266.0 876.0,316.0 876.0,331.0 760.0,281.0" fill="#E9CFC2" stroke="#C2410C" stroke-width="0.9" stroke-linejoin="round"/><polygon points="876.0,316.0 992.0,266.0 992.0,281.0 876.0,331.0" fill="#F3DFD5" stroke="#C2410C" stroke-width="0.9" stroke-linejoin="round"/><polygon points="876.0,216.0 992.0,266.0 876.0,316.0 760.0,266.0" fill="#FBECE5" stroke="#C2410C" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Miniature horizontal bars etched on plane -->
+    <path d="M826 258 L868 239 M846 269 L892 248 M868 279 L916 257" stroke="#C2410C" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <circle cx="802" cy="266" r="3" fill="#C2410C"/>
+    <!-- Callout right -->
+    <line x1="992" y1="266" x2="1018" y2="266" stroke="#C2410C" stroke-width="1"/>
+    <text x="1024" y="263" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#C2410C">01</text>
+    <text x="1024" y="275" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#364143">Rust</text>
+  </g>
+
+  <!-- Middle plane: 02 Applied AI -->
+  <g class="float-b">
+    <polygon points="760.0,202.0 876.0,252.0 876.0,267.0 760.0,217.0" fill="#C2E3DE" stroke="#0F766E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="876.0,252.0 992.0,202.0 992.0,217.0 876.0,267.0" fill="#D5ECE9" stroke="#0F766E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="876.0,152.0 992.0,202.0 876.0,252.0 760.0,202.0" fill="#E4F4F2" stroke="#0F766E" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Etched node graph on middle plane -->
+    <path d="M830 202 L876 180 L924 200 L876 222 Z" fill="none" stroke="#0F766E" stroke-width="1.1" opacity="0.45"/>
+    <path d="M830 202 L924 200 M876 180 L876 222" stroke="#0F766E" stroke-width="1" opacity="0.35"/>
+    <circle cx="830" cy="202" r="3.5" fill="#0F766E"/>
+    <circle cx="876" cy="180" r="3.5" fill="#0F766E"/>
+    <circle cx="924" cy="200" r="3.5" fill="#0F766E"/>
+    <circle cx="876" cy="222" r="3.5" fill="#0F766E"/>
+    <circle cx="876" cy="201" r="5" fill="#0F766E" class="pulse"/>
+    <!-- Callout left -->
+    <line x1="760" y1="202" x2="736" y2="202" stroke="#0F766E" stroke-width="1"/>
+    <text x="730" y="199" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#0F766E">02</text>
+    <text x="730" y="211" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#364143">AI</text>
+  </g>
+
+  <!-- Top plane: 03 3D & Sim -->
+  <g class="float-c">
+    <polygon points="760.0,138.0 876.0,188.0 876.0,203.0 760.0,153.0" fill="#CBCFF0" stroke="#4338CA" stroke-width="0.9" stroke-linejoin="round"/><polygon points="876.0,188.0 992.0,138.0 992.0,153.0 876.0,203.0" fill="#DBDFF6" stroke="#4338CA" stroke-width="0.9" stroke-linejoin="round"/><polygon points="876.0,88.0 992.0,138.0 876.0,188.0 760.0,138.0" fill="#E9EAFB" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Isometric mini wireframe cube floating above top plane -->
+    <polygon points="876,97 902,109 876,121 850,109" fill="#4338CA" fill-opacity="0.22" stroke="#4338CA" stroke-width="1.3"/>
+    <polygon points="850,109 876,121 876,146 850,134" fill="#4338CA" fill-opacity="0.14" stroke="#4338CA" stroke-width="1.2"/>
+    <polygon points="876,121 902,109 902,134 876,146" fill="#4338CA" fill-opacity="0.32" stroke="#4338CA" stroke-width="1.2"/>
+    <circle cx="876" cy="121" r="2.6" fill="#161B1D"/>
+    <!-- Callout right -->
+    <line x1="992" y1="138" x2="1018" y2="138" stroke="#4338CA" stroke-width="1"/>
+    <text x="1024" y="135" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#4338CA">03</text>
+    <text x="1024" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#364143">3D</text>
+  </g>
+
+  <!-- Subtle film grain texture -->
+  <rect x="0" y="0" width="1120" height="390" filter="url(#hero-grain)" opacity="0.8"/>
+</g>
+
+<!-- Outer precision border -->
+<rect x="1" y="1" width="1118" height="388" rx="18" fill="none" stroke="#DDD4C6" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="42" viewBox="0 0 168 42" role="img" aria-label="ALL REPOS">
+<rect x="1" y="1" width="166" height="40" rx="10" fill="#11181B" stroke="#344A52" stroke-width="1.2"/>
+<g transform="translate(26, 9)"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h11.5v15H7a2.5 2.5 0 0 0-2.5 2.5z" fill="none" stroke="#5EEAD4" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.5 20.5V5.5M7 18h11.5v3H7a2.5 2.5 0 0 1-2.5-2.5z" fill="none" stroke="#5EEAD4" stroke-width="1.7" stroke-linejoin="round"/></g>
+<text x="58" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#EEF3F2">ALL REPOS</text>
+</svg>

@@ -1,0 +1,85 @@
+{
+  "username": "badgujarkunal93-blip",
+  "name": "Kunal Badgujar",
+  "initials": "KB",
+  "location": "Pune, India",
+  "coords": "18.67° N, 73.89° E",
+  "education": "B.Tech CSE (AI & ML) · MIT AOE Pune '29",
+  "role": "Open-Source & AI Dev Intern · Vicharanashala, IIT Ropar",
+  "tagline": "Systems that stay local. AI that shows its work.",
+  "email": "badgujarkunal93@gmail.com",
+  "linkedin_url": "https://linkedin.com/in/kunal-badgujar-264b98382",
+  "github_url": "https://github.com/badgujarkunal93-blip",
+  "updated_at": "2026-12-25",
+  "stats": {
+    "public_repos": 43,
+    "own_repos": 37,
+    "forks_owned": 6,
+    "total_stars": 94,
+    "total_forks": 13,
+    "followers": 5,
+    "contributions_year": 507,
+    "active_days": 84,
+    "longest_streak": 5,
+    "current_streak": 3,
+    "peak_count": 28,
+    "peak_date": "2026-04-12"
+  },
+  "languages": [
+    { "name": "TypeScript", "bytes": 6175373, "pct": 72.1 },
+    { "name": "Rust",       "bytes": 1055148, "pct": 12.3 },
+    { "name": "JavaScript", "bytes": 589226,  "pct": 6.9  },
+    { "name": "Python",     "bytes": 488918,  "pct": 5.7  },
+    { "name": "CSS / Other","bytes": 255943,  "pct": 3.0  }
+  ],
+  "flagships": {
+    "rustpdf": {
+      "name": "rustpdf",
+      "title": "RustPDF",
+      "version": "v0.2.0",
+      "stars": 93,
+      "forks": 7,
+      "lang": "Rust · egui · lopdf",
+      "subtitle": "30 offline PDF tools for Windows and Linux",
+      "detail": "Reorder, merge, compress & convert locally — zero cloud, MIT.",
+      "url": "https://github.com/badgujarkunal93-blip/rustpdf",
+      "site": "https://badgujarkunal93-blip.github.io/rustpdf/"
+    },
+    "DeskDrop": {
+      "name": "DeskDrop",
+      "title": "DropDock",
+      "version": "v0.5.2",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Rust · Slint · Win32",
+      "subtitle": "Floating Windows dock for recent files",
+      "detail": "Press Ctrl+Shift+Space to grab screenshots, PDFs & Excel sheets.",
+      "url": "https://github.com/badgujarkunal93-blip/DeskDrop",
+      "site": "https://badgujarkunal93-blip.github.io/DeskDrop/"
+    },
+    "sarasai": {
+      "name": "sarasai",
+      "title": "Saras AI",
+      "version": "34 chapters",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Next.js · TypeScript · Prisma",
+      "subtitle": "Active learning from video lectures",
+      "detail": "Turns missed checkpoints into cited, scheduled revision tasks.",
+      "url": "https://github.com/badgujarkunal93-blip/sarasai",
+      "site": "https://sarasai.vercel.app"
+    },
+    "SML-Code-Optimiser": {
+      "name": "SML-Code-Optimiser",
+      "title": "Optima AI",
+      "version": "Live",
+      "stars": 0,
+      "forks": 2,
+      "lang": "Next.js · Python · Piston",
+      "subtitle": "Autonomous code optimization workbench",
+      "detail": "Sandboxed benchmarking, behavioral checks & Algorand x402.",
+      "url": "https://github.com/badgujarkunal93-blip/SML-Code-Optimiser",
+      "site": "https://sml-code-optimiser.vercel.app"
+    }
+  }
+}
