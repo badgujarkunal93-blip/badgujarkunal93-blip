@@ -27,7 +27,7 @@
 </div>
 
 <details>
-  <summary><strong>▸ Quick Peek — Highlights &amp; Architecture Notes</strong></summary>
+  <summary><strong>Quick Peek — Highlights &amp; Architecture Notes</strong></summary>
   <br />
   <ul>
     <li><strong>Saras AI</strong> — 10 bundled lectures, 34 chapters, 68 explained questions, server-side grading, Notebook Studio citation checks, and 18 passing automated tests on the local build.</li>
@@ -64,7 +64,7 @@
 </div>
 
 <details>
-  <summary><strong>▸ How I Build — Workflow &amp; Collaboration</strong></summary>
+  <summary><strong>How I Build — Workflow &amp; Collaboration</strong></summary>
   <br />
   <ul>
     <li><strong>Understand → Prototype → Verify</strong>: start with a clear problem, ship an interactive build quickly, then ground outputs with tests or deterministic checks.</li>
