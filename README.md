@@ -3,13 +3,7 @@
 <div align="center">
 
 <!-- HERO POSTER -->
-<a href="https://github.com/badgujarkunal93-blip?tab=repositories">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Kunal Badgujar — Systems and Applied AI Builder" src="./assets/hero-dark.svg" width="100%" />
-  </picture>
-</a>
+<a href="https://github.com/badgujarkunal93-blip?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" /><img alt="Kunal Badgujar — Systems and Applied AI Builder" src="./assets/hero-dark.svg" width="100%" /></picture></a>
 
 <br />
 
@@ -39,25 +33,13 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/rustpdf">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/card-rustpdf-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/card-rustpdf-light.svg" />
-          <img alt="RustPDF — 30 offline PDF tools built in Rust" src="./assets/card-rustpdf-dark.svg" width="100%" />
-        </picture>
-      </a>
+      <a href="https://github.com/badgujarkunal93-blip/rustpdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-rustpdf-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-rustpdf-light.svg" /><img alt="RustPDF — 30 offline PDF tools built in Rust" src="./assets/card-rustpdf-dark.svg" width="100%" /></picture></a>
       <p align="center">
         <sub><a href="https://badgujarkunal93-blip.github.io/rustpdf/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/rustpdf/releases/latest">v0.2.0 Release</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/rustpdf">Source</a></sub>
       </p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/DeskDrop">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/card-dropdock-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/card-dropdock-light.svg" />
-          <img alt="DropDock — floating Windows dock built in Rust and Slint" src="./assets/card-dropdock-dark.svg" width="100%" />
-        </picture>
-      </a>
+      <a href="https://github.com/badgujarkunal93-blip/DeskDrop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-dropdock-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-dropdock-light.svg" /><img alt="DropDock — floating Windows dock built in Rust and Slint" src="./assets/card-dropdock-dark.svg" width="100%" /></picture></a>
       <p align="center">
         <sub><a href="https://badgujarkunal93-blip.github.io/DeskDrop/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/DeskDrop/releases/latest">v0.5.2 Release</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/DeskDrop">Source</a></sub>
       </p>
@@ -65,25 +47,13 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/sarasai">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/card-saras-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/card-saras-light.svg" />
-          <img alt="Saras AI — active learning from video lectures" src="./assets/card-saras-dark.svg" width="100%" />
-        </picture>
-      </a>
+      <a href="https://github.com/badgujarkunal93-blip/sarasai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-saras-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-saras-light.svg" /><img alt="Saras AI — active learning from video lectures" src="./assets/card-saras-dark.svg" width="100%" /></picture></a>
       <p align="center">
         <sub><a href="https://sarasai.vercel.app">Live Site</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/sarasai">Source</a></sub>
       </p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/card-optima-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/card-optima-light.svg" />
-          <img alt="Optima AI — autonomous code optimization workbench" src="./assets/card-optima-dark.svg" width="100%" />
-        </picture>
-      </a>
+      <a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-optima-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-optima-light.svg" /><img alt="Optima AI — autonomous code optimization workbench" src="./assets/card-optima-dark.svg" width="100%" /></picture></a>
       <p align="center">
         <sub><a href="https://sml-code-optimiser.vercel.app">Live Site</a> &nbsp;·&nbsp; <a href="https://github.com/badgujarkunal93-blip/SML-Code-Optimiser">Source</a></sub>
       </p>
@@ -137,34 +107,7 @@
 <div align="center">
   <p>Always up for building practical desktop tools, grounded AI systems, or contributing to thoughtful open-source repositories.</p>
 
-  <a href="https://github.com/badgujarkunal93-blip">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-github-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-github-light.svg" />
-      <img alt="GitHub" src="./assets/btn-github-dark.svg" height="40" />
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="https://linkedin.com/in/kunal-badgujar-264b98382">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" />
-      <img alt="LinkedIn" src="./assets/btn-linkedin-dark.svg" height="40" />
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="mailto:badgujarkunal93@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" />
-      <img alt="Email" src="./assets/btn-email-dark.svg" height="40" />
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="https://github.com/badgujarkunal93-blip?tab=repositories">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-repos-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-repos-light.svg" />
-      <img alt="All Repositories" src="./assets/btn-repos-dark.svg" height="40" />
-    </picture>
-  </a>
+  <a href="https://github.com/badgujarkunal93-blip"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-github-light.svg" /><img alt="GitHub" src="./assets/btn-github-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="https://linkedin.com/in/kunal-badgujar-264b98382"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="mailto:badgujarkunal93@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email" src="./assets/btn-email-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;<a href="https://github.com/badgujarkunal93-blip?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-repos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-repos-light.svg" /><img alt="All Repositories" src="./assets/btn-repos-dark.svg" height="40" /></picture></a>
 
   <br /><br />
 
@@ -174,5 +117,5 @@
     <img alt="Built to run locally. Engineered to explain itself." src="./assets/footer-dark.svg" width="100%" />
   </picture>
 
-  <sub>Zero third-party widgets · All SVGs are generated natively from repository telemetry via <code>scripts/generate_profile.py</code>.</sub>
+  <sub>Zero third-party widgets · Auto-updated via <code>scripts/generate_profile.py</code></sub>
 </div>
