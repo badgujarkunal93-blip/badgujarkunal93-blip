@@ -14,38 +14,38 @@
   "stats": {
     "own_repos": 34,
     "live_demos": 15,
-    "contributions_year": 539,
-    "active_days": 85,
+    "contributions_year": 559,
+    "active_days": 86,
     "longest_streak": 5,
-    "current_streak": 4,
+    "current_streak": 5,
     "peak_count": 35,
     "peak_date": "2026-08-15"
   },
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 7235733,
-      "pct": 65.0
+      "bytes": 7665126,
+      "pct": 65.7
     },
     {
       "name": "JavaScript",
-      "bytes": 2067936,
-      "pct": 18.6
+      "bytes": 2069820,
+      "pct": 17.7
     },
     {
       "name": "HTML",
       "bytes": 734936,
-      "pct": 6.6
+      "pct": 6.3
     },
     {
       "name": "Python",
-      "bytes": 632766,
-      "pct": 5.7
+      "bytes": 677776,
+      "pct": 5.8
     },
     {
       "name": "GDScript / Other",
-      "bytes": 454712,
-      "pct": 4.1
+      "bytes": 514510,
+      "pct": 4.4
     }
   ],
   "flagships": {
