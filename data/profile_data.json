@@ -10,7 +10,7 @@
   "email": "badgujarkunal93@gmail.com",
   "linkedin_url": "https://linkedin.com/in/kunal-badgujar-264b98382",
   "github_url": "https://github.com/badgujarkunal93-blip",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "stats": {
     "own_repos": 34,
     "live_demos": 15,
@@ -24,18 +24,18 @@
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 7144767,
-      "pct": 64.8
+      "bytes": 7235733,
+      "pct": 65.0
     },
     {
       "name": "JavaScript",
-      "bytes": 2067087,
-      "pct": 18.7
+      "bytes": 2067936,
+      "pct": 18.6
     },
     {
       "name": "HTML",
       "bytes": 734936,
-      "pct": 6.7
+      "pct": 6.6
     },
     {
       "name": "Python",
@@ -44,8 +44,8 @@
     },
     {
       "name": "GDScript / Other",
-      "bytes": 445595,
-      "pct": 4.0
+      "bytes": 454712,
+      "pct": 4.1
     }
   ],
   "flagships": {
