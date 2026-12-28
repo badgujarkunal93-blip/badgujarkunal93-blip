@@ -1,7 +1,7 @@
 {
   "total_contributions": 565,
   "active_days": 87,
-  "total_days": 365,
+  "total_days": 366,
   "longest_streak": 6,
   "current_streak": 6,
   "peak_day": {
@@ -10,7 +10,7 @@
     "count": 35
   },
   "range_start": "2025-12-28",
-  "range_end": "2026-12-27",
+  "range_end": "2026-12-28",
   "days": [
     {
       "date": "2025-12-28",
@@ -1836,6 +1836,11 @@
       "date": "2026-12-27",
       "level": 1,
       "count": 6
+    },
+    {
+      "date": "2026-12-28",
+      "level": 0,
+      "count": 0
     }
   ]
 }
