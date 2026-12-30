@@ -12,40 +12,40 @@
   "github_url": "https://github.com/badgujarkunal93-blip",
   "updated_at": "2026-12-30",
   "stats": {
-    "own_repos": 34,
+    "own_repos": 35,
     "live_demos": 15,
-    "contributions_year": 584,
-    "active_days": 89,
-    "longest_streak": 8,
-    "current_streak": 8,
+    "contributions_year": 596,
+    "active_days": 90,
+    "longest_streak": 9,
+    "current_streak": 9,
     "peak_count": 35,
     "peak_date": "2026-08-15"
   },
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 7665126,
-      "pct": 65.7
+      "bytes": 7534964,
+      "pct": 65.3
     },
     {
       "name": "JavaScript",
-      "bytes": 2069820,
-      "pct": 17.7
+      "bytes": 2122747,
+      "pct": 18.4
     },
     {
       "name": "HTML",
-      "bytes": 734936,
-      "pct": 6.3
+      "bytes": 738576,
+      "pct": 6.4
     },
     {
       "name": "Python",
       "bytes": 677776,
-      "pct": 5.8
+      "pct": 5.9
     },
     {
       "name": "GDScript / Other",
-      "bytes": 514510,
-      "pct": 4.4
+      "bytes": 471776,
+      "pct": 4.1
     }
   ],
   "flagships": {
